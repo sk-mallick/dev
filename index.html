@@ -119,23 +119,13 @@ noscript a{display:block;padding:12px 14px;background:#fff;border:1px solid var(
 @media(min-width:640px){body{font-size:16px}.list.two{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .soc:last-child{grid-column:1/-1}.feat{padding:22px}.avatar{width:108px;height:108px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .rv{opacity:1;transform:none}}
 
-
-/* visitor counter */
+/* visitor counter (hitwebcounter badge) */
 .visitors{text-align:center;padding:4px 0 16px}
 .visitors h2{justify-content:center}
-.vc{--fs:clamp(1.9rem,8vw,2.4rem);--k:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:calc(var(--fs)*var(--k));min-height:1.7em}
-.dg{position:relative;overflow:hidden;width:1.4em;height:1.7em;border-radius:10px;background:#262421;color:var(--cream);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;transition:color .4s var(--e)}
-.dg b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800}
-.dg b.in{animation:rin .35s var(--e) both}
-.dg b.out{animation:rout .35s var(--e) both}
-.dg.hl{color:var(--yellow)}
-.dg.ph b{opacity:.45}
+.hwc{display:flex;justify-content:center;align-items:center;min-height:64px}
+.hwc a{display:inline-block;line-height:0}
+.hwc img{display:block;border:0}
 .vthanks{color:var(--mut);font-size:.85rem;max-width:34ch;margin:10px auto 0}
-.vnote{color:var(--mut);font-size:.72rem;margin-top:4px}.vnote:empty{display:none}
-@keyframes rin{from{transform:translateY(60%);opacity:0}}
-@keyframes rout{to{transform:translateY(-60%);opacity:0}}
-@media(min-width:640px){.vc{--fs:2.6rem}}
-@media(prefers-reduced-motion:reduce){.dg b.in,.dg b.out{animation:none}.dg b.out{display:none}}
 .list{grid-template-columns:minmax(0,1fr)}
 .item,.more>div,.list>*{min-width:0}
 @media(min-width:640px){.list.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -176,11 +166,14 @@ noscript a{display:block;padding:12px 14px;background:#fff;border:1px solid var(
   <div class="grid" id="connect"></div>
   <noscript><div class="list two"><a href="https://github.com/sk-mallick" rel="noopener noreferrer">GitHub</a><a href="https://in.linkedin.com/in/subham-kumar-mallick" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/codemaster_sk/" rel="noopener noreferrer">Instagram (Developer)</a><a href="https://www.instagram.com/_sk._mallick._/" rel="noopener noreferrer">Instagram (Personal)</a><a href="https://wa.me/918114963709" rel="noopener noreferrer">WhatsApp</a><a href="mailto:subhammallick454@gmail.com" rel="noopener noreferrer">Email</a><a href="https://sk-mallick.github.io/codemaster-sk/" rel="noopener noreferrer">Website</a></div></noscript>
 </section>
+
 <section class="visitors rv" aria-labelledby="vh">
-  <h2 id="vh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Total Views</h2>
-  <div class="vc" id="vc" role="img" aria-label="Total views: loading"></div>
+  <h2 id="vh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Unique Visitors</h2>
+  <div class="hwc">
+    <img src="https://www.hitwebcounter.com/counter/counter.php?page=21529946&amp;style=0007&amp;nbdigits=4&amp;type=ip" alt="Unique visitors counter" decoding="async" draggable="false" style="border:0;height:56px;width:auto;max-width:100%;image-rendering:pixelated;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;">
+
+  </div>
   <p class="vthanks">Thank you for being part of my developer journey.</p>
-  <p class="vnote" id="vNote" aria-live="polite"></p>
 </section>
 </main>
 
@@ -344,66 +337,6 @@ $('share').onclick=async()=>{
   if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
   copyWithToast(d.url,'Page link copied');
 };
-</script>
-<script type="module">
-/* ===== FIREBASE CONFIGURATION (public by design) ===== */
-const FB={apiKey:"AIzaSyAb6E0jRbeRRMHBJrH06cQZL5kEg_wKj_A",authDomain:"sk-dev-e56b7.firebaseapp.com",projectId:"sk-dev-e56b7",appId:"1:991259592259:web:92a801d1e97bcd4f8cb6f6",appCheckSiteKey:""};
-const V="https://www.gstatic.com/firebasejs/10.12.2/";
-const $=id=>document.getElementById(id),box=$("vc"),note=$("vNote"),KEY="cmsk_count";
-let cells=[];
-function render(n,ph){
-  const str=ph?"----":String(n).padStart(4,"0");
-  box.style.setProperty("--k",str.length>=7?.7:str.length>=5?.85:1);
-  if(cells.length!==str.length){box.innerHTML="";cells=[...str].map(()=>{const d=document.createElement("span");d.className="dg";box.appendChild(d);return{d,v:null}})}
-  [...str].forEach((ch,i)=>{
-    const c=cells[i],t=ph?"–":ch;
-    if(c.v===t)return;
-    const old=c.d.firstElementChild,nb=document.createElement("b");nb.textContent=t;
-    const first=c.v===null;c.v=t;c.d.classList.toggle("ph",!!ph);
-    if(old){old.classList.add("out");setTimeout(()=>old.remove(),360)}
-    if(!first)nb.classList.add("in");
-    c.d.appendChild(nb);
-    if(!first&&!ph){c.d.classList.add("hl");setTimeout(()=>c.d.classList.remove("hl"),700)}
-  });
-  box.setAttribute("aria-label",ph?"Total views: unavailable":"Total views: "+n);
-}
-render(0,true);
-const cached=()=>{try{const v=parseInt(localStorage.getItem(KEY)||"",10);return Number.isFinite(v)?v:null}catch(e){return null}};
-function fallback(msg){const c=cached();if(c!==null){render(c);note.textContent="Showing last known count."}else{render(0,true);note.textContent=msg||"Counter unavailable right now."}}
-
-(async()=>{
-  if(!FB.apiKey||!FB.projectId){fallback("Counter not configured yet.");return}
-  try{
-    const [{initializeApp},{getAuth,signInAnonymously},{getFirestore,doc,onSnapshot,updateDoc,increment}]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
-    const app=initializeApp(FB);
-    if(FB.appCheckSiteKey){const {initializeAppCheck,ReCaptchaV3Provider}=await import(V+"firebase-app-check.js");initializeAppCheck(app,{provider:new ReCaptchaV3Provider(FB.appCheckSiteKey),isTokenAutoRefreshEnabled:true})}
-    const db=getFirestore(app),auth=getAuth(app),gref=doc(db,"analytics","global");
-
-    /* Real-time total (one listener, no polling) */
-    onSnapshot(gref,snap=>{
-      if(!snap.exists()){fallback("Counter not initialised.");return}
-      const n=snap.data().totalUniqueVisitors;
-      render(n);
-      if(snap.metadata.fromCache){note.textContent="Showing last known count."}
-      else{note.textContent="";try{localStorage.setItem(KEY,String(n))}catch(e){}}
-    },err=>{console.error("Counter read error:",err);fallback()});
-
-    /* Count every page load / refresh (+1) */
-    let started=false;
-    const stay=ms=>new Promise(res=>{let t;const chk=()=>{clearTimeout(t);if(document.visibilityState==="visible")t=setTimeout(()=>{document.removeEventListener("visibilitychange",chk);res()},ms)};document.addEventListener("visibilitychange",chk);chk()});
-    async function register(){
-      if(started)return;started=true;
-      try{
-        if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))return;
-        await stay(1000);
-        await auth.authStateReady();
-        if(!auth.currentUser)await signInAnonymously(auth);
-        await updateDoc(gref,{totalUniqueVisitors:increment(1)});
-      }catch(e){console.error("Counter register error:",e);started=false;addEventListener("online",register,{once:true})}
-    }
-    register();
-  }catch(e){console.error("Counter init error:",e);fallback()}
-})();
 </script>
 </body>
 </html>
