@@ -177,8 +177,8 @@ noscript a{display:block;padding:12px 14px;background:#fff;border:1px solid var(
   <noscript><div class="list two"><a href="https://github.com/sk-mallick" rel="noopener noreferrer">GitHub</a><a href="https://in.linkedin.com/in/subham-kumar-mallick" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/codemaster_sk/" rel="noopener noreferrer">Instagram (Developer)</a><a href="https://www.instagram.com/_sk._mallick._/" rel="noopener noreferrer">Instagram (Personal)</a><a href="https://wa.me/918114963709" rel="noopener noreferrer">WhatsApp</a><a href="mailto:subhammallick454@gmail.com" rel="noopener noreferrer">Email</a><a href="https://sk-mallick.github.io/codemaster-sk/" rel="noopener noreferrer">Website</a></div></noscript>
 </section>
 <section class="visitors rv" aria-labelledby="vh">
-  <h2 id="vh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Unique Visitors</h2>
-  <div class="vc" id="vc" role="img" aria-label="Unique visitors: loading"></div>
+  <h2 id="vh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Total Views</h2>
+  <div class="vc" id="vc" role="img" aria-label="Total views: loading"></div>
   <p class="vthanks">Thank you for being part of my developer journey.</p>
   <p class="vnote" id="vNote" aria-live="polite"></p>
 </section>
@@ -365,7 +365,7 @@ function render(n,ph){
     c.d.appendChild(nb);
     if(!first&&!ph){c.d.classList.add("hl");setTimeout(()=>c.d.classList.remove("hl"),700)}
   });
-  box.setAttribute("aria-label",ph?"Unique visitors: unavailable":"Unique visitors: "+n);
+  box.setAttribute("aria-label",ph?"Total views: unavailable":"Total views: "+n);
 }
 render(0,true);
 const cached=()=>{try{const v=parseInt(localStorage.getItem(KEY)||"",10);return Number.isFinite(v)?v:null}catch(e){return null}};
@@ -374,7 +374,7 @@ function fallback(msg){const c=cached();if(c!==null){render(c);note.textContent=
 (async()=>{
   if(!FB.apiKey||!FB.projectId){fallback("Counter not configured yet.");return}
   try{
-    const [{initializeApp},{getAuth,signInAnonymously},{getFirestore,doc,onSnapshot,runTransaction,serverTimestamp}]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
+    const [{initializeApp},{getAuth,signInAnonymously},{getFirestore,doc,onSnapshot,updateDoc,increment}]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
     const app=initializeApp(FB);
     if(FB.appCheckSiteKey){const {initializeAppCheck,ReCaptchaV3Provider}=await import(V+"firebase-app-check.js");initializeAppCheck(app,{provider:new ReCaptchaV3Provider(FB.appCheckSiteKey),isTokenAutoRefreshEnabled:true})}
     const db=getFirestore(app),auth=getAuth(app),gref=doc(db,"analytics","global");
@@ -388,26 +388,17 @@ function fallback(msg){const c=cached();if(c!==null){render(c);note.textContent=
       else{note.textContent="";try{localStorage.setItem(KEY,String(n))}catch(e){}}
     },err=>{console.error("Counter read error:",err);fallback()});
 
-    /* One-time registration of this browser identity */
+    /* Count every page load / refresh (+1) */
     let started=false;
     const stay=ms=>new Promise(res=>{let t;const chk=()=>{clearTimeout(t);if(document.visibilityState==="visible")t=setTimeout(()=>{document.removeEventListener("visibilitychange",chk);res()},ms)};document.addEventListener("visibilitychange",chk);chk()});
     async function register(){
       if(started)return;started=true;
       try{
-        if(localStorage.getItem("cmsk_reg")==="1")return;
         if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))return;
         await stay(1000);
         await auth.authStateReady();
-        const user=auth.currentUser||(await signInAnonymously(auth)).user;
-        await runTransaction(db,async tx=>{
-          const vref=doc(db,"visitors",user.uid);
-          if((await tx.get(vref)).exists())return;
-          const g=await tx.get(gref);
-          if(!g.exists())throw new Error("counter not initialised");
-          tx.set(vref,{firstVisitAt:serverTimestamp()});
-          tx.update(gref,{totalUniqueVisitors:g.data().totalUniqueVisitors+1});
-        });
-        try{localStorage.setItem("cmsk_reg","1")}catch(e){}
+        if(!auth.currentUser)await signInAnonymously(auth);
+        await updateDoc(gref,{totalUniqueVisitors:increment(1)});
       }catch(e){console.error("Counter register error:",e);started=false;addEventListener("online",register,{once:true})}
     }
     register();
