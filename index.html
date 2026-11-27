@@ -25,7 +25,7 @@
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{position:relative;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));overflow-x:hidden;min-height:100vh}
-body::before{content:"";position:absolute;top:-140px;right:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,241,184,.85),transparent 68%);pointer-events:none;z-index:-1}
+body::before{content:"";position:absolute;top:-140px;right:0;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,241,184,.85),transparent 68%);pointer-events:none;z-index:-1}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible{outline:3px solid var(--dork);outline-offset:3px}
@@ -119,6 +119,26 @@ noscript a{display:block;padding:12px 14px;background:#fff;border:1px solid var(
 @media(min-width:640px){body{font-size:16px}.list.two{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .soc:last-child{grid-column:1/-1}.feat{padding:22px}.avatar{width:108px;height:108px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .rv{opacity:1;transform:none}}
 
+
+/* visitor counter */
+.visitors{text-align:center;padding:4px 0 16px}
+.visitors h2{justify-content:center}
+.vc{--fs:clamp(1.9rem,8vw,2.4rem);--k:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:calc(var(--fs)*var(--k));min-height:1.7em}
+.dg{position:relative;overflow:hidden;width:1.4em;height:1.7em;border-radius:10px;background:#262421;color:var(--cream);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;transition:color .4s var(--e)}
+.dg b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800}
+.dg b.in{animation:rin .35s var(--e) both}
+.dg b.out{animation:rout .35s var(--e) both}
+.dg.hl{color:var(--yellow)}
+.dg.ph b{opacity:.45}
+.vthanks{color:var(--mut);font-size:.85rem;max-width:34ch;margin:10px auto 0}
+.vnote{color:var(--mut);font-size:.72rem;margin-top:4px}.vnote:empty{display:none}
+@keyframes rin{from{transform:translateY(60%);opacity:0}}
+@keyframes rout{to{transform:translateY(-60%);opacity:0}}
+@media(min-width:640px){.vc{--fs:2.6rem}}
+@media(prefers-reduced-motion:reduce){.dg b.in,.dg b.out{animation:none}.dg b.out{display:none}}
+.list{grid-template-columns:minmax(0,1fr)}
+.item,.more>div,.list>*{min-width:0}
+@media(min-width:640px){.list.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -155,6 +175,12 @@ noscript a{display:block;padding:12px 14px;background:#fff;border:1px solid var(
   <h2 id="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Connect With Me</h2>
   <div class="grid" id="connect"></div>
   <noscript><div class="list two"><a href="https://github.com/sk-mallick" rel="noopener noreferrer">GitHub</a><a href="https://in.linkedin.com/in/subham-kumar-mallick" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/codemaster_sk/" rel="noopener noreferrer">Instagram (Developer)</a><a href="https://www.instagram.com/_sk._mallick._/" rel="noopener noreferrer">Instagram (Personal)</a><a href="https://wa.me/918114963709" rel="noopener noreferrer">WhatsApp</a><a href="mailto:subhammallick454@gmail.com" rel="noopener noreferrer">Email</a><a href="https://sk-mallick.github.io/codemaster-sk/" rel="noopener noreferrer">Website</a></div></noscript>
+</section>
+<section class="visitors rv" aria-labelledby="vh">
+  <h2 id="vh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Unique Visitors</h2>
+  <div class="vc" id="vc" role="img" aria-label="Unique visitors: loading"></div>
+  <p class="vthanks">Thank you for being part of my developer journey.</p>
+  <p class="vnote" id="vNote" aria-live="polite"></p>
 </section>
 </main>
 
@@ -318,6 +344,75 @@ $('share').onclick=async()=>{
   if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
   copyWithToast(d.url,'Page link copied');
 };
+</script>
+<script type="module">
+/* ===== FIREBASE CONFIGURATION — paste your web app config here (see FIREBASE_SETUP.md). These values are public by design. ===== */
+const FB={apiKey:"",authDomain:"",projectId:"",appId:"",appCheckSiteKey:""}; /* appCheckSiteKey: optional reCAPTCHA v3 site key */
+const V="https://www.gstatic.com/firebasejs/10.12.2/";
+const $=id=>document.getElementById(id),box=$("vc"),note=$("vNote"),KEY="cmsk_count";
+let cells=[];
+function render(n,ph){
+  const str=ph?"----":String(n).padStart(4,"0");
+  box.style.setProperty("--k",str.length>=7?.7:str.length>=5?.85:1);
+  if(cells.length!==str.length){box.innerHTML="";cells=[...str].map(()=>{const d=document.createElement("span");d.className="dg";box.appendChild(d);return{d,v:null}})}
+  [...str].forEach((ch,i)=>{
+    const c=cells[i],t=ph?"–":ch;
+    if(c.v===t)return;
+    const old=c.d.firstElementChild,nb=document.createElement("b");nb.textContent=t;
+    const first=c.v===null;c.v=t;c.d.classList.toggle("ph",!!ph);
+    if(old){old.classList.add("out");setTimeout(()=>old.remove(),360)}
+    if(!first)nb.classList.add("in");
+    c.d.appendChild(nb);
+    if(!first&&!ph){c.d.classList.add("hl");setTimeout(()=>c.d.classList.remove("hl"),700)}
+  });
+  box.setAttribute("aria-label",ph?"Unique visitors: unavailable":"Unique visitors: "+n);
+}
+render(0,true);
+const cached=()=>{const v=parseInt(localStorage.getItem(KEY)||"",10);return Number.isFinite(v)?v:null};
+function fallback(msg){const c=cached();if(c!==null){render(c);note.textContent="Showing last known count."}else{render(0,true);note.textContent=msg||"Counter unavailable right now."}}
+
+(async()=>{
+  if(!FB.apiKey||!FB.projectId)return;
+  try{
+    const [{initializeApp},{getAuth,signInAnonymously},{getFirestore,doc,onSnapshot,runTransaction,serverTimestamp}]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
+    const app=initializeApp(FB);
+    if(FB.appCheckSiteKey){const {initializeAppCheck,ReCaptchaV3Provider}=await import(V+"firebase-app-check.js");initializeAppCheck(app,{provider:new ReCaptchaV3Provider(FB.appCheckSiteKey),isTokenAutoRefreshEnabled:true})}
+    const db=getFirestore(app),auth=getAuth(app),gref=doc(db,"analytics","global");
+
+    /* Real-time total (one listener, no polling) */
+    onSnapshot(gref,snap=>{
+      if(!snap.exists()){fallback("Counter not initialised.");return}
+      const n=snap.data().totalUniqueVisitors;
+      render(n);
+      if(snap.metadata.fromCache){note.textContent="Showing last known count."}
+      else{note.textContent="";try{localStorage.setItem(KEY,String(n))}catch(e){}}
+    },()=>fallback());
+
+    /* One-time registration of this browser identity */
+    let started=false;
+    const stay=ms=>new Promise(res=>{let t;const chk=()=>{clearTimeout(t);if(document.visibilityState==="visible")t=setTimeout(()=>{document.removeEventListener("visibilitychange",chk);res()},ms)};document.addEventListener("visibilitychange",chk);chk()});
+    async function register(){
+      if(started)return;started=true;
+      try{
+        if(localStorage.getItem("cmsk_reg")==="1")return;
+        if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))return;
+        await stay(1000);
+        await auth.authStateReady();
+        const user=auth.currentUser||(await signInAnonymously(auth)).user;
+        await runTransaction(db,async tx=>{
+          const vref=doc(db,"visitors",user.uid);
+          if((await tx.get(vref)).exists())return;
+          const g=await tx.get(gref);
+          if(!g.exists())throw new Error("counter not initialised");
+          tx.set(vref,{firstVisitAt:serverTimestamp()});
+          tx.update(gref,{totalUniqueVisitors:g.data().totalUniqueVisitors+1});
+        });
+        try{localStorage.setItem("cmsk_reg","1")}catch(e){}
+      }catch(e){started=false;addEventListener("online",register,{once:true})}
+    }
+    register();
+  }catch(e){fallback()}
+})();
 </script>
 </body>
 </html>
