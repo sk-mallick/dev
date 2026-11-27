@@ -346,10 +346,12 @@ $('share').onclick=async()=>{
 };
 </script>
 <script type="module">
-/* ===== FIREBASE CONFIGURATION — paste your web app config here (see FIREBASE_SETUP.md). These values are public by design. ===== */
-const FB={apiKey:"",authDomain:"",projectId:"",appId:"",appCheckSiteKey:""}; /* appCheckSiteKey: optional reCAPTCHA v3 site key */
-const V="https://www.gstatic.com/firebasejs/10.12.2/";
-const $=id=>document.getElementById(id),box=$("vc"),note=$("vNote"),KEY="cmsk_count";
+/* ===== VISITOR COUNTER — uses the free CounterAPI (no account, no database, no rules) =====
+   A new browser calls /up (+1). A returning browser calls the plain URL (read only).
+   To start a fresh counter, change COUNTER_NAME to anything unique. */
+const NAMESPACE="sk-mallick-codemaster",COUNTER_NAME="visitors";
+const API="https://api.counterapi.dev/v1/"+NAMESPACE+"/"+COUNTER_NAME;
+const $=id=>document.getElementById(id),box=$("vc"),note=$("vNote"),KEY="cmsk_count",REG="cmsk_reg";
 let cells=[];
 function render(n,ph){
   const str=ph?"----":String(n).padStart(4,"0");
@@ -368,49 +370,26 @@ function render(n,ph){
   box.setAttribute("aria-label",ph?"Unique visitors: unavailable":"Unique visitors: "+n);
 }
 render(0,true);
-const cached=()=>{const v=parseInt(localStorage.getItem(KEY)||"",10);return Number.isFinite(v)?v:null};
+const cached=()=>{try{const v=parseInt(localStorage.getItem(KEY)||"",10);return Number.isFinite(v)?v:null}catch(e){return null}};
 function fallback(msg){const c=cached();if(c!==null){render(c);note.textContent="Showing last known count."}else{render(0,true);note.textContent=msg||"Counter unavailable right now."}}
 
 (async()=>{
-  if(!FB.apiKey||!FB.projectId)return;
   try{
-    const [{initializeApp},{getAuth,signInAnonymously},{getFirestore,doc,onSnapshot,runTransaction,serverTimestamp}]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js"),import(V+"firebase-firestore.js")]);
-    const app=initializeApp(FB);
-    if(FB.appCheckSiteKey){const {initializeAppCheck,ReCaptchaV3Provider}=await import(V+"firebase-app-check.js");initializeAppCheck(app,{provider:new ReCaptchaV3Provider(FB.appCheckSiteKey),isTokenAutoRefreshEnabled:true})}
-    const db=getFirestore(app),auth=getAuth(app),gref=doc(db,"analytics","global");
-
-    /* Real-time total (one listener, no polling) */
-    onSnapshot(gref,snap=>{
-      if(!snap.exists()){fallback("Counter not initialised.");return}
-      const n=snap.data().totalUniqueVisitors;
-      render(n);
-      if(snap.metadata.fromCache){note.textContent="Showing last known count."}
-      else{note.textContent="";try{localStorage.setItem(KEY,String(n))}catch(e){}}
-    },()=>fallback());
-
-    /* One-time registration of this browser identity */
-    let started=false;
-    const stay=ms=>new Promise(res=>{let t;const chk=()=>{clearTimeout(t);if(document.visibilityState==="visible")t=setTimeout(()=>{document.removeEventListener("visibilitychange",chk);res()},ms)};document.addEventListener("visibilitychange",chk);chk()});
-    async function register(){
-      if(started)return;started=true;
-      try{
-        if(localStorage.getItem("cmsk_reg")==="1")return;
-        if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))return;
-        await stay(1000);
-        await auth.authStateReady();
-        const user=auth.currentUser||(await signInAnonymously(auth)).user;
-        await runTransaction(db,async tx=>{
-          const vref=doc(db,"visitors",user.uid);
-          if((await tx.get(vref)).exists())return;
-          const g=await tx.get(gref);
-          if(!g.exists())throw new Error("counter not initialised");
-          tx.set(vref,{firstVisitAt:serverTimestamp()});
-          tx.update(gref,{totalUniqueVisitors:g.data().totalUniqueVisitors+1});
-        });
-        try{localStorage.setItem("cmsk_reg","1")}catch(e){}
-      }catch(e){started=false;addEventListener("online",register,{once:true})}
-    }
-    register();
+    let isNew=false;
+    try{isNew=localStorage.getItem(REG)!=="1"}catch(e){}
+    /* don't count bots / link-preview crawlers */
+    if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))isNew=false;
+    let r=await fetch(API+(isNew?"/up":"/"));
+    /* if the counter doesn't exist yet and this is a returning browser, create it */
+    if(!r.ok&&!isNew)r=await fetch(API+"/up");
+    const d=await r.json();
+    if(typeof d.count!=="number")throw new Error("bad response");
+    render(d.count);
+    note.textContent="";
+    try{
+      localStorage.setItem(KEY,String(d.count));
+      if(isNew)localStorage.setItem(REG,"1");
+    }catch(e){}
   }catch(e){fallback()}
 })();
 </script>
