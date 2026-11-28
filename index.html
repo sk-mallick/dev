@@ -1013,24 +1013,6 @@
         </noscript>
       </section>
 
-      <section aria-labelledby="ghd">
-        <h2 id="ghd"><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-          </svg>Developer Guides &amp; About</h2>
-        <div class="guide-card">
-          <p><strong>Code Master SK</strong> is the open-source developer hub of Subham Kumar Mallick, focused on
-            practical developer tooling, self-hosted Android &amp; REST utilities, AI workflow automation, and fast web
-            platforms built in Bhubaneswar, India.</p>
-          <p>Building authentication or SMS verification for a prototype? Read our complete technical walkthrough
-            covering Android foreground listeners, bearer-token security, Node.js/cURL integration, and carrier SMS
-            limits.</p>
-          <div class="guide-links">
-            <a href="free-otp-gateway.html">Read Free OTP Gateway Architecture &amp; Setup Guide →</a>
-            <a href="about.html">About Subham Kumar Mallick →</a>
-          </div>
-        </div>
-      </section>
-
       <section class="visitors rv" aria-labelledby="vh">
         <h2 id="vh"><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
@@ -1050,9 +1032,6 @@
     <footer>
       <nav class="fnav" aria-label="Footer navigation">
         <a href="about.html">About</a>
-        <a href="free-otp-gateway.html">OTP Gateway Guide</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
         <a href="contact.html">Contact</a>
         <a href="legal.html">Privacy &amp; Terms</a>
       </nav>
@@ -1089,8 +1068,7 @@
         featured: true, order: 1, visible: true,
         note: "Free software. SIM charges and carrier limits apply.",
         button: "View GitHub Repository",
-        thumbnail: "", secondary: { label: "Read Setup & Architecture Guide", url: "free-otp-gateway.html" }
-   thumbnail: "", secondary: null    // secondary example: {label:"Watch Reel",url:"https://..."}
+        thumbnail: "", secondary: null    // secondary example: {label:"Watch Reel",url:"https://..."}
       }
     ];
     const PROJECTS = [
@@ -1157,7 +1135,6 @@
     const res = RESOURCES.filter(r => r.visible !== false).sort((a, b) => (a.order || 99) - (b.order || 99));
     $('resources').innerHTML = res.map(r => {
       const cats = (r.category || []).map(c => `<span>${esc(c)}</span>`).join('');
-      const sec = r.secondary ? `<div class="row"><a class="cta sec" href="${esc(r.secondary.url)}"${ext(r.secondary.url)}>${ICONS.book}<span>${esc(r.secondary.label)}</span></a></div>` : '';
       const sec = r.secondary ? `<div class="row"><a class="cta" href="${esc(r.secondary.url)}"${ext(r.secondary.url)}><span>${esc(r.secondary.label)}</span></a></div>` : '';
       if (r.featured) return `<article class="feat">
     <div class="fhead"><span class="flabel">Featured Project</span></div>
