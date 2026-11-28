@@ -1,345 +1,1225 @@
 <!DOCTYPE html>
 <html lang="en-IN">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Code Master SK | Developer Resources &amp; Projects</title>
-<meta name="description" content="Explore open-source developer tools, GitHub repositories, selected web projects and professional connections by Subham Kumar Mallick.">
-<meta name="theme-color" content="#FFFDF7">
-<meta name="google-adsense-account" content="ca-pub-5032052530918375">
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-<link rel="canonical" href="https://sk-mallick.site/">
-<meta property="og:url" content="https://sk-mallick.site/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Code Master SK | Developer Resources &amp; Projects">
-<meta property="og:description" content="Open-source developer tools, GitHub repositories and selected web projects by Subham Kumar Mallick.">
-<meta property="og:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
-<meta name="twitter:card" content="summary">
-<script>document.documentElement.classList.add("js")</script>
-<meta name="twitter:title" content="Code Master SK | Developer Resources &amp; Projects">
-<meta name="twitter:description" content="Open-source developer tools, GitHub repositories and selected web projects by Subham Kumar Mallick.">
-<meta name="twitter:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23191919'/%3E%3Ctext x='50' y='66' font-size='52' font-family='sans-serif' font-weight='900' fill='%23fff1b8' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Code Master SK | Developer Resources &amp; Projects</title>
+  <meta name="description"
+    content="Explore open-source developer tools, GitHub repositories, selected web projects and professional connections by Subham Kumar Mallick.">
+  <meta name="theme-color" content="#FFFDF7">
+  <meta name="google-adsense-account" content="ca-pub-5032052530918375">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5032052530918375"
+    crossorigin="anonymous"></script>
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <link rel="canonical" href="https://sk-mallick.site/">
+  <meta property="og:url" content="https://sk-mallick.site/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Code Master SK | Developer Resources &amp; Projects">
+  <meta property="og:description"
+    content="Open-source developer tools, GitHub repositories and selected web projects by Subham Kumar Mallick.">
+  <meta property="og:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
+  <meta name="twitter:card" content="summary">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="twitter:title" content="Code Master SK | Developer Resources &amp; Projects">
+  <meta name="twitter:description"
+    content="Open-source developer tools, GitHub repositories and selected web projects by Subham Kumar Mallick.">
+  <meta name="twitter:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23191919'/%3E%3Ctext x='50' y='66' font-size='52' font-family='sans-serif' font-weight='900' fill='%23fff1b8' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://sk-mallick.site/","mainEntity":{"@type":"Person","name":"Subham Kumar Mallick","alternateName":"@codemaster_sk","url":"https://sk-mallick.site/","jobTitle":"Software Developer & AI Automation Builder","address":{"@type":"PostalAddress","addressLocality":"Bhubaneswar","addressCountry":"IN"},"sameAs":["https://github.com/sk-mallick","https://in.linkedin.com/in/subham-kumar-mallick","https://www.instagram.com/codemaster_sk/"]}}
 </script>
-<style>
-:root{--bg:#FFFDF7;--cream:#FFF1B8;--yellow:#FFE36A;--orange:#FF922E;--dork:#A94700;--ink:#191919;--mut:#6E685C;--card:#fff;--soft:#FFF8DF;--line:rgba(25,25,25,.12);--r:14px;--e:cubic-bezier(.22,1,.36,1)}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{position:relative;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));overflow-x:hidden;min-height:100vh}
-body::before{content:"";position:absolute;top:-140px;right:0;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,241,184,.85),transparent 68%);pointer-events:none;z-index:-1}
-a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-a:focus-visible,button:focus-visible{outline:3px solid var(--dork);outline-offset:3px}
-svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-svg.b{fill:currentColor;stroke:none}
-.wrap{max-width:760px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 0 10px;animation:fade .4s var(--e) both}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.84rem;letter-spacing:.05em}
-.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--cream);font-size:.78rem;font-weight:900;letter-spacing:0}
-.icon-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);transition:background .2s var(--e),transform .2s var(--e)}
-.icon-btn:hover{background:var(--cream)}
-.icon-btn:active{transform:scale(.94)}
-.profile{display:grid;justify-items:center;text-align:center;padding:10px 0 20px}
-.avatar{width:100px;height:100px;border-radius:50%;padding:3px;background:var(--orange);box-shadow:0 0 0 4px var(--cream);animation:pop .5s var(--e) both}
-.avatar img,.avatar span{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 18%;background:var(--cream);border:2px solid var(--bg);display:grid;place-items:center;font-weight:900;font-size:1.6rem;color:var(--dork)}
-.profile>*:not(.avatar){animation:up .45s var(--e) both}
-h1{font-size:clamp(1.45rem,5.5vw,1.75rem);line-height:1.15;letter-spacing:-.03em;margin-top:14px;animation-delay:.08s!important}
-.handle{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--dork);font-weight:700;font-size:.9rem;margin-top:2px;animation-delay:.12s!important}
-.handle svg{width:15px;height:15px}
-.handle:hover{text-decoration:underline}
-.role{display:inline-flex;align-items:center;gap:7px;font-weight:650;font-size:.92rem;margin-top:4px;animation-delay:.16s!important}
-.role svg{width:16px;height:16px;color:var(--dork)}
-.bio{color:var(--mut);font-size:.85rem;max-width:36ch;margin-top:4px;animation-delay:.2s!important}
-.loc{display:inline-flex;align-items:center;gap:5px;color:var(--mut);font-size:.78rem;margin-top:8px;animation-delay:.24s!important}
-.loc svg{width:14px;height:14px}
-section{padding:4px 0 22px}
-h2{display:flex;align-items:center;gap:8px;font-size:1.1rem;letter-spacing:-.02em;margin:0 0 12px}
-h2 svg{color:var(--dork);width:20px;height:20px}
-.feat{position:relative;overflow:hidden;background:#262421;background-image:radial-gradient(circle at 100% 0,rgba(255,146,46,.28),transparent 55%);color:#fff;border-radius:18px;padding:18px;display:grid;gap:10px;animation:up .5s var(--e) .25s both}
-.fhead{display:flex;align-items:center;gap:10px}
-.fico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,241,184,.12);color:var(--cream)}
-.flabel{background:var(--orange);color:var(--ink);font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:99px}
-.feat h3{font-size:clamp(1.3rem,5.5vw,1.55rem);line-height:1.15;letter-spacing:-.025em}
-.feat p{color:rgba(255,255,255,.74);font-size:.88rem;max-width:58ch}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:.72rem;font-weight:700;color:var(--cream);border:1px solid rgba(255,241,184,.32);border-radius:99px;padding:2px 10px}
-.row{display:flex;gap:8px;margin-top:2px}
-.cta{position:relative;overflow:hidden;flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 12px;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:800;font-size:.9rem;line-height:1.2;text-align:center;transition:background .2s var(--e),transform .2s var(--e)}
-.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:sweep .9s var(--e) 1s 1 both}
-.cta:hover{background:var(--yellow)}
-.cta:active,.copy:active{transform:scale(.97)}
-.cta svg{width:18px;height:18px}
-.go{display:inline-flex;width:16px;height:16px;transition:transform .2s var(--e)}
-.copy{width:48px;min-height:48px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:transparent;color:#fff;transition:background .2s var(--e),color .2s,transform .2s var(--e)}
-.copy:hover{background:rgba(255,255,255,.1)}
-.copy.ok{background:#25D366;border-color:#25D366;color:#04130c}
-.note{font-size:.76rem!important;color:rgba(255,255,255,.62)!important}
-.list{display:grid;gap:10px}
-.item{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(25,25,25,.04);transition:border-color .2s var(--e),transform .2s var(--e),box-shadow .2s var(--e)}
-.item:active,.soc:active{transform:scale(.98)}
-.ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--cream);color:var(--dork);flex:none}
-.ico svg{width:22px;height:22px}
-.txt{min-width:0;flex:1}
-.txt b{display:block;font-size:.93rem;line-height:1.3}
-.txt small{display:block;color:var(--mut);font-size:.79rem;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arr{color:var(--mut)}
-.thumb{width:42px;height:42px;border-radius:12px;object-fit:cover}
-.more{display:grid;grid-template-rows:1fr}
-.more>div{min-height:0;overflow:hidden}
-.more .list{padding-top:10px}
-.js .more{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s var(--e),visibility 0s .35s}
-.js .more.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .35s var(--e),visibility 0s}
-.toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);font-weight:700;font-size:.9rem;transition:background .2s var(--e),border-color .2s,transform .2s var(--e)}
-.toggle:hover{background:var(--cream)}
-.toggle:active{transform:scale(.98)}
-.toggle svg{transition:transform .3s var(--e)}
-.toggle[aria-expanded=true] svg{transform:rotate(180deg)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.soc{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);font-weight:700;font-size:.88rem;line-height:1.25;transition:border-color .2s var(--e),transform .2s var(--e),box-shadow .2s var(--e)}
-.soc svg{width:24px;height:24px;color:var(--c)}
-.soc span{min-width:0}
-.soc small{display:block;font-weight:500;color:var(--mut);font-size:.74rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.grid .soc:last-child:nth-child(odd){grid-column:1/-1}
-footer{border-top:1px solid var(--line);margin-top:0;padding:10px 0 12px;text-align:center;color:var(--mut);font-size:.72rem;line-height:1.5}
-footer b{color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);max-width:calc(100% - 32px);background:var(--ink);color:var(--cream);padding:11px 18px;border-radius:99px;font-size:.85rem;font-weight:700;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s var(--e),transform .25s var(--e),visibility 0s .25s;z-index:10}
-.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s var(--e),transform .25s var(--e),visibility 0s}
-.js .rv{opacity:0;transform:translateY(10px)}
-.js .rv.on{opacity:1;transform:none;transition:opacity .4s var(--e) calc(var(--i,0)*50ms),transform .4s var(--e) calc(var(--i,0)*50ms),border-color .2s var(--e),box-shadow .2s var(--e)}
-noscript .list{display:grid;gap:8px}
-noscript a{display:block;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);font-weight:700}
-@keyframes fade{from{opacity:0}}
-@keyframes up{from{opacity:0;transform:translateY(10px)}}
-@keyframes pop{from{opacity:0;transform:scale(.95)}}
-@keyframes sweep{to{transform:translateX(120%)}}
-@media(hover:hover) and (pointer:fine){
- .item:hover,.soc:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 6px 16px rgba(169,71,0,.08)}
- .item:hover .go,.cta:hover .go{transform:translate(2px,-2px)}
-}
-@media(max-width:360px){.cta{font-size:.84rem;gap:6px}.feat{padding:16px}.grid{gap:8px}.soc{padding:8px 10px}}
-@media(min-width:640px){body{font-size:16px}.list.two{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .soc:last-child{grid-column:1/-1}.feat{padding:22px}.avatar{width:108px;height:108px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .rv{opacity:1;transform:none}}
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --cream: #FFF1B8;
+      --yellow: #FFE36A;
+      --orange: #FF922E;
+      --dork: #A94700;
+      --ink: #191919;
+      --mut: #6E685C;
+      --card: #fff;
+      --soft: #FFF8DF;
+      --line: rgba(25, 25, 25, .12);
+      --r: 14px;
+      --e: cubic-bezier(.22, 1, .36, 1)
+    }
 
-/* visitor counter (hitwebcounter badge) */
-.visitors{text-align:center;padding:4px 0 16px}
-.visitors h2{justify-content:center}
-.hwc{display:flex;justify-content:center;align-items:center;min-height:64px}
-.hwc a{display:inline-block;line-height:0}
-.hwc img{display:block;width:auto;max-width:100%;height:56px;border:0;image-rendering:pixelated}
-.vthanks{color:var(--mut);font-size:.85rem;max-width:34ch;margin:10px auto 0}
-.list{grid-template-columns:minmax(0,1fr)}
-.item,.more>div,.list>*{min-width:0}
-@media(min-width:640px){.list.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      position: relative;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 0 max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left));
+      overflow-x: hidden;
+      min-height: 100vh
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: -140px;
+      right: 0;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 241, 184, .85), transparent 68%);
+      pointer-events: none;
+      z-index: -1
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--dork);
+      outline-offset: 3px
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    svg.b {
+      fill: currentColor;
+      stroke: none
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(10px + env(safe-area-inset-top)) 0 10px;
+      animation: fade .4s var(--e) both
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: .84rem;
+      letter-spacing: .05em
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: 0
+    }
+
+    .icon-btn {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      transition: background .2s var(--e), transform .2s var(--e)
+    }
+
+    .icon-btn:hover {
+      background: var(--cream)
+    }
+
+    .icon-btn:active {
+      transform: scale(.94)
+    }
+
+    .profile {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+      padding: 10px 0 20px
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--orange);
+      box-shadow: 0 0 0 4px var(--cream);
+      animation: pop .5s var(--e) both
+    }
+
+    .avatar img,
+    .avatar span {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      background: var(--cream);
+      border: 2px solid var(--bg);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.6rem;
+      color: var(--dork)
+    }
+
+    .profile>*:not(.avatar) {
+      animation: up .45s var(--e) both
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 5.5vw, 1.75rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      margin-top: 14px;
+      animation-delay: .08s !important
+    }
+
+    .handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      color: var(--dork);
+      font-weight: 700;
+      font-size: .9rem;
+      margin-top: 2px;
+      animation-delay: .12s !important
+    }
+
+    .handle svg {
+      width: 15px;
+      height: 15px
+    }
+
+    .handle:hover {
+      text-decoration: underline
+    }
+
+    .role {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 650;
+      font-size: .92rem;
+      margin-top: 4px;
+      animation-delay: .16s !important
+    }
+
+    .role svg {
+      width: 16px;
+      height: 16px;
+      color: var(--dork)
+    }
+
+    .bio {
+      color: var(--mut);
+      font-size: .85rem;
+      max-width: 36ch;
+      margin-top: 4px;
+      animation-delay: .2s !important
+    }
+
+    .loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--mut);
+      font-size: .78rem;
+      margin-top: 8px;
+      animation-delay: .24s !important
+    }
+
+    .loc svg {
+      width: 14px;
+      height: 14px
+    }
+
+    section {
+      padding: 4px 0 22px
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1rem;
+      letter-spacing: -.02em;
+      margin: 0 0 12px
+    }
+
+    h2 svg {
+      color: var(--dork);
+      width: 20px;
+      height: 20px
+    }
+
+    .feat {
+      position: relative;
+      overflow: hidden;
+      background: #262421;
+      background-image: radial-gradient(circle at 100% 0, rgba(255, 146, 46, .28), transparent 55%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+      animation: up .5s var(--e) .25s both
+    }
+
+    .fhead {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .fico {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 241, 184, .12);
+      color: var(--cream)
+    }
+
+    .flabel {
+      background: var(--orange);
+      color: var(--ink);
+      font-size: .72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px
+    }
+
+    .feat h3 {
+      font-size: clamp(1.3rem, 5.5vw, 1.55rem);
+      line-height: 1.15;
+      letter-spacing: -.025em
+    }
+
+    .feat p {
+      color: rgba(255, 255, 255, .74);
+      font-size: .88rem;
+      max-width: 58ch
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .tags span {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--cream);
+      border: 1px solid rgba(255, 241, 184, .32);
+      border-radius: 99px;
+      padding: 2px 10px
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px
+    }
+
+    .cta {
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: .9rem;
+      line-height: 1.2;
+      text-align: center;
+      transition: background .2s var(--e), transform .2s var(--e)
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .75) 50%, transparent 65%);
+      transform: translateX(-120%);
+      animation: sweep .9s var(--e) 1s 1 both
+    }
+
+    .cta:hover {
+      background: var(--yellow)
+    }
+
+    .cta.sec {
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      border: 1px solid rgba(255, 241, 184, .28);
+      font-weight: 700;
+      font-size: .85rem;
+      min-height: 42px
+    }
+
+    .cta.sec::after {
+      display: none
+    }
+
+    .cta.sec:hover {
+      background: rgba(255, 241, 184, .16)
+    }
+
+    .cta:active,
+    .copy:active {
+      transform: scale(.97)
+    }
+
+    .cta svg {
+      width: 18px;
+      height: 18px
+    }
+
+    .go {
+      display: inline-flex;
+      width: 16px;
+      height: 16px;
+      transition: transform .2s var(--e)
+    }
+
+    .copy {
+      width: 48px;
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 12px;
+      background: transparent;
+      color: #fff;
+      transition: background .2s var(--e), color .2s, transform .2s var(--e)
+    }
+
+    .copy:hover {
+      background: rgba(255, 255, 255, .1)
+    }
+
+    .copy.ok {
+      background: #25D366;
+      border-color: #25D366;
+      color: #04130c
+    }
+
+    .note {
+      font-size: .76rem !important;
+      color: rgba(255, 255, 255, .62) !important
+    }
+
+    .list {
+      display: grid;
+      gap: 10px
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 64px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: 0 1px 2px rgba(25, 25, 25, .04);
+      transition: border-color .2s var(--e), transform .2s var(--e), box-shadow .2s var(--e)
+    }
+
+    .item:active,
+    .soc:active {
+      transform: scale(.98)
+    }
+
+    .ico {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--cream);
+      color: var(--dork);
+      flex: none
+    }
+
+    .ico svg {
+      width: 22px;
+      height: 22px
+    }
+
+    .txt {
+      min-width: 0;
+      flex: 1
+    }
+
+    .txt b {
+      display: block;
+      font-size: .93rem;
+      line-height: 1.3
+    }
+
+    .txt small {
+      display: block;
+      color: var(--mut);
+      font-size: .79rem;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .arr {
+      color: var(--mut)
+    }
+
+    .thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover
+    }
+
+    .more {
+      display: grid;
+      grid-template-rows: 1fr
+    }
+
+    .more>div {
+      min-height: 0;
+      overflow: hidden
+    }
+
+    .more .list {
+      padding-top: 10px
+    }
+
+    .js .more {
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows .35s var(--e), visibility 0s .35s
+    }
+
+    .js .more.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows .35s var(--e), visibility 0s
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--card);
+      font-weight: 700;
+      font-size: .9rem;
+      transition: background .2s var(--e), border-color .2s, transform .2s var(--e)
+    }
+
+    .toggle:hover {
+      background: var(--cream)
+    }
+
+    .toggle:active {
+      transform: scale(.98)
+    }
+
+    .toggle svg {
+      transition: transform .3s var(--e)
+    }
+
+    .toggle[aria-expanded=true] svg {
+      transform: rotate(180deg)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .soc {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      min-height: 56px;
+      padding: 8px 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      font-weight: 700;
+      font-size: .88rem;
+      line-height: 1.25;
+      transition: border-color .2s var(--e), transform .2s var(--e), box-shadow .2s var(--e)
+    }
+
+    .soc svg {
+      width: 24px;
+      height: 24px;
+      color: var(--c)
+    }
+
+    .soc span {
+      min-width: 0
+    }
+
+    .soc small {
+      display: block;
+      font-weight: 500;
+      color: var(--mut);
+      font-size: .74rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .grid .soc:last-child:nth-child(odd) {
+      grid-column: 1/-1
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 0;
+      padding: 14px 0 18px;
+      text-align: center;
+      color: var(--mut);
+      font-size: .74rem;
+      line-height: 1.6
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 0;
+      padding: 12px 0 14px;
+      text-align: center;
+      color: var(--mut);
+      font-size: .72rem;
+      line-height: 1.55
+    }
+
+    footer b {
+      color: var(--ink)
+    }
+
+    .fnav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      margin-bottom: 8px;
+      font-size: .8rem;
+      font-weight: 650
+    }
+
+    .fnav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      margin-bottom: 6px;
+      font-size: .76rem;
+      font-weight: 650
+    }
+
+    .fnav a {
+      color: var(--mut)
+    }
+
+    .fnav a:hover {
+      color: var(--dork);
+      text-decoration: underline
+    }
+
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 16px 18px;
+      display: grid;
+      gap: 8px
+    }
+
+    .guide-card p {
+      color: var(--mut);
+      font-size: .86rem;
+      line-height: 1.6;
+      max-width: 66ch
+    }
+
+    .guide-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--dork);
+      margin-top: 2px
+    }
+
+    .guide-links a:hover {
+      text-decoration: underline
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 14px);
+      max-width: calc(100% - 32px);
+      background: var(--ink);
+      color: var(--cream);
+      padding: 11px 18px;
+      border-radius: 99px;
+      font-size: .85rem;
+      font-weight: 700;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .25s var(--e), transform .25s var(--e), visibility 0s .25s;
+      z-index: 10
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+      transition: opacity .25s var(--e), transform .25s var(--e), visibility 0s
+    }
+
+    .js .rv {
+      opacity: 0;
+      transform: translateY(10px)
+    }
+
+    .js .rv.on {
+      opacity: 1;
+      transform: none;
+      transition: opacity .4s var(--e) calc(var(--i, 0)*50ms), transform .4s var(--e) calc(var(--i, 0)*50ms), border-color .2s var(--e), box-shadow .2s var(--e)
+    }
+
+    noscript .list {
+      display: grid;
+      gap: 8px
+    }
+
+    noscript a {
+      display: block;
+      padding: 12px 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      font-weight: 700
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0
+      }
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(.95)
+      }
+    }
+
+    @keyframes sweep {
+      to {
+        transform: translateX(120%)
+      }
+    }
+
+    @media(hover:hover) and (pointer:fine) {
+
+      .item:hover,
+      .soc:hover {
+        border-color: var(--orange);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(169, 71, 0, .08)
+      }
+
+      .item:hover .go,
+      .cta:hover .go {
+        transform: translate(2px, -2px)
+      }
+    }
+
+    @media(max-width:360px) {
+      .cta {
+        font-size: .84rem;
+        gap: 6px
+      }
+
+      .feat {
+        padding: 16px
+      }
+
+      .grid {
+        gap: 8px
+      }
+
+      .soc {
+        padding: 8px 10px
+      }
+    }
+
+    @media(min-width:640px) {
+      body {
+        font-size: 16px
+      }
+
+      .list.two {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+      }
+
+      .grid .soc:last-child {
+        grid-column: 1/-1
+      }
+
+      .feat {
+        padding: 22px
+      }
+
+      .avatar {
+        width: 108px;
+        height: 108px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important
+      }
+
+      .js .rv {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* visitor counter (hitwebcounter badge) */
+    .visitors {
+      text-align: center;
+      padding: 4px 0 16px
+    }
+
+    .visitors h2 {
+      justify-content: center
+    }
+
+    .hwc {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 64px
+    }
+
+    .hwc a {
+      display: inline-block;
+      line-height: 0
+    }
+
+    .hwc img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: 56px;
+      border: 0;
+      image-rendering: pixelated
+    }
+
+    .vthanks {
+      color: var(--mut);
+      font-size: .85rem;
+      max-width: 34ch;
+      margin: 10px auto 0
+    }
+
+    .list {
+      grid-template-columns: minmax(0, 1fr)
+    }
+
+    .item,
+    .more>div,
+    .list>* {
+      min-width: 0
+    }
+
+    @media(min-width:640px) {
+      .list.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
-<header>
-  <a class="brand" href="#top" aria-label="Code Master SK"><span class="mark">SK</span>CODE MASTER SK</a>
-  <button class="icon-btn" id="share" type="button" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button>
-</header>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="Code Master SK"><span class="mark">SK</span>CODE MASTER SK</a>
+      <button class="icon-btn" id="share" type="button" aria-label="Share this page"><svg viewBox="0 0 24 24"
+          aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
+        </svg></button>
+    </header>
 
-<main id="top">
-<section class="profile" aria-label="Profile">
-  <div class="avatar" id="avatar"><img id="avatarImg" src="https://sk-mallick.github.io/codemaster-sk/Profile.png" width="100" height="100" alt="Subham Kumar Mallick" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<span aria-label=&quot;SK monogram&quot;>SK</span>'"></div>
-  <h1 id="name">Subham Kumar Mallick</h1>
-  <a class="handle" id="handle" href="https://www.instagram.com/codemaster_sk/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @codemaster_sk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>@codemaster_sk</span></a>
-  <p class="role" id="role"><span>Software Developer | AI &amp; Automation</span></p>
-  <p class="bio" id="bio">Building real-world digital solutions and open-source tools.</p>
-</section>
+    <main id="top">
+      <section class="profile" aria-label="Profile">
+        <div class="avatar" id="avatar"><img id="avatarImg" src="https://sk-mallick.github.io/codemaster-sk/Profile.png"
+            width="100" height="100" alt="Subham Kumar Mallick" decoding="async" referrerpolicy="no-referrer"
+            onerror="this.parentNode.innerHTML='<span aria-label=&quot;SK monogram&quot;>SK</span>'"></div>
+        <h1 id="name">Subham Kumar Mallick</h1>
+        <a class="handle" id="handle" href="https://www.instagram.com/codemaster_sk/" target="_blank"
+          rel="noopener noreferrer" aria-label="Instagram: @codemaster_sk"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="M17.5 6.5h.01" />
+          </svg><span>@codemaster_sk</span></a>
+        <p class="role" id="role"><span>Software Developer | AI &amp; Automation</span></p>
+        <p class="bio" id="bio">Building real-world digital solutions and open-source tools.</p>
+      </section>
 
-<section aria-labelledby="rh">
-  <h2 id="rh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Resources</h2>
-  <div id="resources" class="list"></div>
-  <noscript><div class="list"><a href="https://github.com/sk-mallick/Free-OTP-Gateway" rel="noopener noreferrer">Free OTP Gateway — View GitHub Repository</a><p style="color:#6E685C;font-size:.8rem">Free software. SIM charges and carrier limits apply.</p></div></noscript>
-</section>
+      <section aria-labelledby="rh">
+        <h2 id="rh"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
+          </svg>Resources</h2>
+        <div id="resources" class="list"></div>
+        <noscript>
+          <div class="list"><a href="https://github.com/sk-mallick/Free-OTP-Gateway" rel="noopener noreferrer">Free OTP
+              Gateway — View GitHub Repository</a>
+            <p style="color:#6E685C;font-size:.8rem">Free software. SIM charges and carrier limits apply.</p>
+          </div>
+        </noscript>
+      </section>
 
-<section aria-labelledby="ph">
-  <h2 id="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>Selected Projects</h2>
-  <div class="list two" id="projects"></div>
-  <noscript><div class="list two"><a href="https://sk-mallick-englishjibi.page.gd/" rel="noopener noreferrer">EnglishJibi Student Portal</a><a href="https://sparkfitness.in/" rel="noopener noreferrer">Spark Fitness</a><a href="https://rndconstructions.in/" rel="noopener noreferrer">RN Design &amp; Construction</a><a href="https://skcoder001.github.io/Purvaansh-Preschool" rel="noopener noreferrer">Purvaansh Preschool</a><a href="https://skcoder001.github.io/acm-draft" rel="noopener noreferrer">Trident ACM Student Chapter</a><a href="https://sk-mallick.github.io/sunitamakeover/" rel="noopener noreferrer">Sunita Makeover Academy</a><a href="https://sk-coder-001.netlify.app/" rel="noopener noreferrer">Personal Developer Portfolio</a><a href="https://sk-mallick.github.io/codemaster-sk/" rel="noopener noreferrer">Code Master SK Studio</a></div></noscript>
-  <div class="more" id="more"><div><div class="list two" id="projectsMore"></div></div></div>
-  <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="more" hidden><span id="toggleTxt">View All Projects</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-</section>
+      <section aria-labelledby="ph">
+        <h2 id="ph"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M3 9h18M9 21V9" />
+          </svg>Selected Projects</h2>
+        <div class="list two" id="projects"></div>
+        <noscript>
+          <div class="list two"><a href="https://sk-mallick-englishjibi.page.gd/" rel="noopener noreferrer">EnglishJibi
+              Student Portal</a><a href="https://sparkfitness.in/" rel="noopener noreferrer">Spark Fitness</a><a
+              href="https://rndconstructions.in/" rel="noopener noreferrer">RN Design &amp; Construction</a><a
+              href="https://skcoder001.github.io/Purvaansh-Preschool" rel="noopener noreferrer">Purvaansh
+              Preschool</a><a href="https://skcoder001.github.io/acm-draft" rel="noopener noreferrer">Trident ACM
+              Student Chapter</a><a href="https://sk-mallick.github.io/sunitamakeover/" rel="noopener noreferrer">Sunita
+              Makeover Academy</a><a href="https://sk-coder-001.netlify.app/" rel="noopener noreferrer">Personal
+              Developer Portfolio</a><a href="https://sk-mallick.github.io/codemaster-sk/"
+              rel="noopener noreferrer">Code Master SK Studio</a></div>
+        </noscript>
+        <div class="more" id="more">
+          <div>
+            <div class="list two" id="projectsMore"></div>
+          </div>
+        </div>
+        <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="more" hidden><span
+            id="toggleTxt">View All Projects</span><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg></button>
+      </section>
 
-<section aria-labelledby="ch">
-  <h2 id="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Connect With Me</h2>
-  <div class="grid" id="connect"></div>
-  <noscript><div class="list two"><a href="https://github.com/sk-mallick" rel="noopener noreferrer">GitHub</a><a href="https://in.linkedin.com/in/subham-kumar-mallick" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/codemaster_sk/" rel="noopener noreferrer">Instagram (Developer)</a><a href="https://www.instagram.com/_sk._mallick._/" rel="noopener noreferrer">Instagram (Personal)</a><a href="https://wa.me/918114963709" rel="noopener noreferrer">WhatsApp</a><a href="mailto:subhammallick454@gmail.com" rel="noopener noreferrer">Email</a><a href="https://sk-mallick.github.io/codemaster-sk/" rel="noopener noreferrer">Website</a></div></noscript>
-</section>
+      <section aria-labelledby="ch">
+        <h2 id="ch"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+          </svg>Connect With Me</h2>
+        <div class="grid" id="connect"></div>
+        <noscript>
+          <div class="list two"><a href="https://github.com/sk-mallick" rel="noopener noreferrer">GitHub</a><a
+              href="https://in.linkedin.com/in/subham-kumar-mallick" rel="noopener noreferrer">LinkedIn</a><a
+              href="https://www.instagram.com/codemaster_sk/" rel="noopener noreferrer">Instagram (Developer)</a><a
+              href="https://www.instagram.com/_sk._mallick._/" rel="noopener noreferrer">Instagram (Personal)</a><a
+              href="https://wa.me/918114963709" rel="noopener noreferrer">WhatsApp</a><a
+              href="mailto:subhammallick454@gmail.com" rel="noopener noreferrer">Email</a><a
+              href="https://sk-mallick.github.io/codemaster-sk/" rel="noopener noreferrer">Website</a></div>
+        </noscript>
+      </section>
 
-<section class="visitors rv" aria-labelledby="vh">
-  <h2 id="vh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Unique Visitors</h2>
-  <div class="hwc">
-    <img src="https://www.hitwebcounter.com/counter/counter.php?page=21529952&amp;style=0007&amp;nbdigits=4&amp;type=page" alt="Unique Visitors Counter" decoding="async" draggable="false" style="pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;">
+      <section aria-labelledby="ghd">
+        <h2 id="ghd"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+          </svg>Developer Guides &amp; About</h2>
+        <div class="guide-card">
+          <p><strong>Code Master SK</strong> is the open-source developer hub of Subham Kumar Mallick, focused on
+            practical developer tooling, self-hosted Android &amp; REST utilities, AI workflow automation, and fast web
+            platforms built in Bhubaneswar, India.</p>
+          <p>Building authentication or SMS verification for a prototype? Read our complete technical walkthrough
+            covering Android foreground listeners, bearer-token security, Node.js/cURL integration, and carrier SMS
+            limits.</p>
+          <div class="guide-links">
+            <a href="free-otp-gateway.html">Read Free OTP Gateway Architecture &amp; Setup Guide →</a>
+            <a href="about.html">About Subham Kumar Mallick →</a>
+          </div>
+        </div>
+      </section>
 
+      <section class="visitors rv" aria-labelledby="vh">
+        <h2 id="vh"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>Unique Visitors</h2>
+        <div class="hwc">
+          <img
+            src="https://www.hitwebcounter.com/counter/counter.php?page=21529952&amp;style=0007&amp;nbdigits=4&amp;type=page"
+            alt="Unique Visitors Counter" decoding="async" draggable="false"
+            style="pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;">
+
+        </div>
+        <p class="vthanks">Thank you for being part of my developer journey.</p>
+      </section>
+    </main>
+
+    <footer>
+      <nav class="fnav" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="free-otp-gateway.html">OTP Gateway Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="contact.html">Contact</a>
+        <a href="legal.html">Privacy &amp; Terms</a>
+      </nav>
+      <b>Designed &amp; Developed by Code Master SK</b><br>
+      Build • Design • Innovate · © <span id="year">2026</span> Code Master SK
+    </footer>
   </div>
-  <p class="vthanks">Thank you for being part of my developer journey.</p>
-</section>
-</main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<footer>
-  <b>Designed &amp; Developed by Code Master SK</b><br>
-  Build • Design • Innovate · © <span id="year">2026</span> Code Master SK
-</footer>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    /* =====================================================================
+       CONFIGURATION — edit only this block.
+       ADD A RESOURCE: copy one object into RESOURCES, change the fields.
+       REORDER: change `order` (lower shows first). HIDE: set visible:false.
+       Icons: code, github, link, file, video, book, terminal, globe
+       ===================================================================== */
+    const CONFIG = {
+      siteUrl: "https://sk-mallick.site/", // deployed HTTPS URL (used for share/copy)
+      profile: {
+        name: "Subham Kumar Mallick",
+        handle: "@codemaster_sk", handleUrl: "https://www.instagram.com/codemaster_sk/",
+        role: "Software Developer | AI & Automation",
+        bio: "Building real-world digital solutions and open-source tools.",
+        location: "Bhubaneswar, India",
+        photo: "https://sk-mallick.github.io/codemaster-sk/Profile.png", // hosted photo; static <img> in the HTML must match
+      }
+    };
+    const RESOURCES = [
+      {
+        title: "Free OTP Gateway",
+        desc: "Turn your Android phone into a self-hosted SMS & OTP API gateway for development and testing.",
+        url: "https://github.com/sk-mallick/Free-OTP-Gateway",
+        icon: "github", category: ["Open Source", "Android", "REST API"],
+        featured: true, order: 1, visible: true,
+        note: "Free software. SIM charges and carrier limits apply.",
+        button: "View GitHub Repository",
+        thumbnail: "", secondary: { label: "Read Setup & Architecture Guide", url: "free-otp-gateway.html" }
+   thumbnail: "", secondary: null    // secondary example: {label:"Watch Reel",url:"https://..."}
+      }
+    ];
+    const PROJECTS = [
+      { title: "EnglishJibi Student Portal", desc: "Interactive learning, practice and student assessment platform.", url: "https://sk-mallick-englishjibi.page.gd/", icon: "cap" },
+      { title: "Spark Fitness", desc: "Professional fitness and gym website.", url: "https://sparkfitness.in/", icon: "dumbbell" },
+      { title: "RN Design & Construction", desc: "Construction services and architectural project showcase.", url: "https://rndconstructions.in/", icon: "building" },
+      { title: "Purvaansh Preschool", desc: "Educational website showcasing preschool programmes and admissions.", url: "https://skcoder001.github.io/Purvaansh-Preschool", icon: "school" },
+      { title: "Trident ACM Student Chapter", desc: "Student community, technical events and hackathons.", url: "https://skcoder001.github.io/acm-draft", icon: "users" },
+      { title: "Sunita Makeover Academy", desc: "Beauty academy and professional services website.", url: "https://sk-mallick.github.io/sunitamakeover/", icon: "sparkles" },
+      { title: "Personal Developer Portfolio", desc: "Explore my technical skills, professional work and live projects.", url: "https://sk-coder-001.netlify.app/", icon: "code" },
+      { title: "Code Master SK Studio", desc: "Official professional portfolio and digital development studio.", url: "https://sk-mallick.github.io/codemaster-sk/", icon: "globe" }
+    ];
+    const INITIAL_PROJECTS = 5;
+    const CONNECT = [ /* label/sub are short display text; url is the full destination; color is the icon tint */
+      { label: "GitHub", sub: "", url: "https://github.com/sk-mallick", icon: "gh", color: "#181717" },
+      { label: "LinkedIn", sub: "", url: "https://in.linkedin.com/in/subham-kumar-mallick", icon: "li", color: "#0A66C2" },
+      { label: "Instagram", sub: "Developer", url: "https://www.instagram.com/codemaster_sk/", icon: "ig", color: "#E4405F" },
+      { label: "Instagram", sub: "Personal", url: "https://www.instagram.com/_sk._mallick._/", icon: "ig", color: "#E4405F" }, /* matches your portfolio; your earlier brief listed _sk.mallick. — verify */
+      { label: "WhatsApp", sub: "", url: "https://wa.me/918114963709", icon: "wa", color: "#25D366" },
+      { label: "Email", sub: "", url: "mailto:subhammallick454@gmail.com", icon: "mail", color: "#A94700" },
+      { label: "Website", sub: "", url: "https://sk-mallick.github.io/codemaster-sk/", icon: "globe", color: "#191919" }
+    ];
 
-<script>
-/* =====================================================================
-   CONFIGURATION — edit only this block.
-   ADD A RESOURCE: copy one object into RESOURCES, change the fields.
-   REORDER: change `order` (lower shows first). HIDE: set visible:false.
-   Icons: code, github, link, file, video, book, terminal, globe
-   ===================================================================== */
-const CONFIG={
-  siteUrl:"https://sk-mallick.site/", // deployed HTTPS URL (used for share/copy)
-  profile:{
-    name:"Subham Kumar Mallick",
-    handle:"@codemaster_sk",handleUrl:"https://www.instagram.com/codemaster_sk/",
-    role:"Software Developer | AI & Automation",
-    bio:"Building real-world digital solutions and open-source tools.",
-    location:"Bhubaneswar, India",
-    photo:"https://sk-mallick.github.io/codemaster-sk/Profile.png", // hosted photo; static <img> in the HTML must match
-  }
-};
-const RESOURCES=[
-  {title:"Free OTP Gateway",
-   desc:"Turn your Android phone into a self-hosted SMS & OTP API gateway for development and testing.",
-   url:"https://github.com/sk-mallick/Free-OTP-Gateway",
-   icon:"github",category:["Open Source","Android","REST API"],
-   featured:true,order:1,visible:true,
-   note:"Free software. SIM charges and carrier limits apply.",
-   button:"View GitHub Repository",
-   thumbnail:"",secondary:null    // secondary example: {label:"Watch Reel",url:"https://..."}
-  }
-];
-const PROJECTS=[
-  {title:"EnglishJibi Student Portal",desc:"Interactive learning, practice and student assessment platform.",url:"https://sk-mallick-englishjibi.page.gd/",icon:"cap"},
-  {title:"Spark Fitness",desc:"Professional fitness and gym website.",url:"https://sparkfitness.in/",icon:"dumbbell"},
-  {title:"RN Design & Construction",desc:"Construction services and architectural project showcase.",url:"https://rndconstructions.in/",icon:"building"},
-  {title:"Purvaansh Preschool",desc:"Educational website showcasing preschool programmes and admissions.",url:"https://skcoder001.github.io/Purvaansh-Preschool",icon:"school"},
-  {title:"Trident ACM Student Chapter",desc:"Student community, technical events and hackathons.",url:"https://skcoder001.github.io/acm-draft",icon:"users"},
-  {title:"Sunita Makeover Academy",desc:"Beauty academy and professional services website.",url:"https://sk-mallick.github.io/sunitamakeover/",icon:"sparkles"},
-  {title:"Personal Developer Portfolio",desc:"Explore my technical skills, professional work and live projects.",url:"https://sk-coder-001.netlify.app/",icon:"code"},
-  {title:"Code Master SK Studio",desc:"Official professional portfolio and digital development studio.",url:"https://sk-mallick.github.io/codemaster-sk/",icon:"globe"}
-];
-const INITIAL_PROJECTS=5;
-const CONNECT=[ /* label/sub are short display text; url is the full destination; color is the icon tint */
-  {label:"GitHub",sub:"",url:"https://github.com/sk-mallick",icon:"gh",color:"#181717"},
-  {label:"LinkedIn",sub:"",url:"https://in.linkedin.com/in/subham-kumar-mallick",icon:"li",color:"#0A66C2"},
-  {label:"Instagram",sub:"Developer",url:"https://www.instagram.com/codemaster_sk/",icon:"ig",color:"#E4405F"},
-  {label:"Instagram",sub:"Personal",url:"https://www.instagram.com/_sk._mallick._/",icon:"ig",color:"#E4405F"}, /* matches your portfolio; your earlier brief listed _sk.mallick. — verify */
-  {label:"WhatsApp",sub:"",url:"https://wa.me/918114963709",icon:"wa",color:"#25D366"},
-  {label:"Email",sub:"",url:"mailto:subhammallick454@gmail.com",icon:"mail",color:"#A94700"},
-  {label:"Website",sub:"",url:"https://sk-mallick.github.io/codemaster-sk/",icon:"globe",color:"#191919"}
-];
+    /* ===== Icons (inline SVG: Lucide paths + brand marks) ===== */
+    const L = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+    const B = p => `<svg class="b" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+    const ICONS = {
+      code: L('<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>'),
+      github: L('<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'),
+      link: L('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'),
+      file: L('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8"/>'),
+      video: L('<path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.41V7.93a.5.5 0 0 0-.78-.41L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>'),
+      book: L('<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>'),
+      terminal: L('<path d="m4 17 6-6-6-6M12 19h8"/>'),
+      globe: L('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/>'),
+      cap: L('<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'),
+      dumbbell: L('<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>'),
+      building: L('<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>'),
+      school: L('<path d="m4 6 8-4 8 4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M14 22v-4a2 2 0 0 0-4 0v4M18 5v17M6 5v17"/><circle cx="12" cy="9" r="2"/>'),
+      users: L('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+      sparkles: L('<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>'),
+      mail: L('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+      ext: L('<path d="M7 7h10v10M7 17 17 7"/>'),
+      copy: L('<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'),
+      check: L('<path d="M20 6 9 17l-5-5"/>'),
+      share: L('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>'),
+      ig: L('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>'),
+      pin: L('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
+      folder: L('<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'),
+      gh: B('<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>'),
+      li: B('<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>'),
+      wa: B('<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>')
+    };
 
-/* ===== Icons (inline SVG: Lucide paths + brand marks) ===== */
-const L=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const B=p=>`<svg class="b" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const ICONS={
- code:L('<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>'),
- github:L('<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'),
- link:L('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'),
- file:L('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8"/>'),
- video:L('<path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.41V7.93a.5.5 0 0 0-.78-.41L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>'),
- book:L('<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>'),
- terminal:L('<path d="m4 17 6-6-6-6M12 19h8"/>'),
- globe:L('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/>'),
- cap:L('<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'),
- dumbbell:L('<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>'),
- building:L('<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/>'),
- school:L('<path d="m4 6 8-4 8 4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M14 22v-4a2 2 0 0 0-4 0v4M18 5v17M6 5v17"/><circle cx="12" cy="9" r="2"/>'),
- users:L('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
- sparkles:L('<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>'),
- mail:L('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
- ext:L('<path d="M7 7h10v10M7 17 17 7"/>'),
- copy:L('<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'),
- check:L('<path d="M20 6 9 17l-5-5"/>'),
- share:L('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>'),
- ig:L('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>'),
- pin:L('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'),
- folder:L('<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'),
- gh:B('<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>'),
- li:B('<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>'),
- wa:B('<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>')
-};
+    /* ===== Rendering ===== */
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const pageUrl = () => CONFIG.siteUrl || location.href.split('#')[0].split('?')[0];
+    $('year').textContent = new Date().getFullYear();
+    const P = CONFIG.profile;
+    $('handle').href = P.handleUrl;
 
-/* ===== Rendering ===== */
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':'';
-const pageUrl=()=>CONFIG.siteUrl||location.href.split('#')[0].split('?')[0];
-$('year').textContent=new Date().getFullYear();
-const P=CONFIG.profile;
-$('handle').href=P.handleUrl;
-
-const res=RESOURCES.filter(r=>r.visible!==false).sort((a,b)=>(a.order||99)-(b.order||99));
-$('resources').innerHTML=res.map(r=>{
-  const cats=(r.category||[]).map(c=>`<span>${esc(c)}</span>`).join('');
-  const sec=r.secondary?`<div class="row"><a class="cta" href="${esc(r.secondary.url)}"${ext(r.secondary.url)}><span>${esc(r.secondary.label)}</span></a></div>`:'';
-  if(r.featured) return `<article class="feat">
+    const res = RESOURCES.filter(r => r.visible !== false).sort((a, b) => (a.order || 99) - (b.order || 99));
+    $('resources').innerHTML = res.map(r => {
+      const cats = (r.category || []).map(c => `<span>${esc(c)}</span>`).join('');
+      const sec = r.secondary ? `<div class="row"><a class="cta sec" href="${esc(r.secondary.url)}"${ext(r.secondary.url)}>${ICONS.book}<span>${esc(r.secondary.label)}</span></a></div>` : '';
+      const sec = r.secondary ? `<div class="row"><a class="cta" href="${esc(r.secondary.url)}"${ext(r.secondary.url)}><span>${esc(r.secondary.label)}</span></a></div>` : '';
+      if (r.featured) return `<article class="feat">
     <div class="fhead"><span class="flabel">Featured Project</span></div>
     <h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p>
-    <div class="row"><a class="cta" href="${esc(r.url)}"${ext(r.url)}>${ICONS.gh}<span>${esc(r.button||"Open Resource")}</span><span class="go">${ICONS.ext}</span></a>
+    ${cats ? `<div class="tags">${cats}</div>` : ''}
+    <div class="row"><a class="cta" href="${esc(r.url)}"${ext(r.url)}>${ICONS.gh}<span>${esc(r.button || "Open Resource")}</span><span class="go">${ICONS.ext}</span></a>
     <button class="copy" type="button" data-copy="${esc(r.url)}" aria-label="Copy link to ${esc(r.title)}">${ICONS.copy}</button></div>
-    ${sec}${r.note?`<p class="note">${esc(r.note)}</p>`:''}</article>`;
-  const lead=r.thumbnail?`<img class="thumb" src="${esc(r.thumbnail)}" alt="" loading="lazy" width="42" height="42">`:`<span class="ico">${ICONS[r.icon]||ICONS.link}</span>`;
-  return `<a class="item rv" href="${esc(r.url)}"${ext(r.url)}>${lead}<span class="txt"><b>${esc(r.title)}</b><small title="${esc(r.desc)}">${esc(r.desc)}</small></span><span class="arr go">${ICONS.ext}</span></a>`;
-}).join('');
+    ${sec}${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</article>`;
+      const lead = r.thumbnail ? `<img class="thumb" src="${esc(r.thumbnail)}" alt="" loading="lazy" width="42" height="42">` : `<span class="ico">${ICONS[r.icon] || ICONS.link}</span>`;
+      return `<a class="item rv" href="${esc(r.url)}"${ext(r.url)}>${lead}<span class="txt"><b>${esc(r.title)}</b><small title="${esc(r.desc)}">${esc(r.desc)}</small></span><span class="arr go">${ICONS.ext}</span></a>`;
+    }).join('');
 
-const proj=p=>`<a class="item rv" href="${esc(p.url)}"${ext(p.url)}><span class="ico">${ICONS[p.icon]||ICONS.link}</span><span class="txt"><b>${esc(p.title)}</b><small title="${esc(p.desc)}">${esc(p.desc)}</small></span><span class="arr go">${ICONS.ext}</span></a>`;
-$('projects').innerHTML=PROJECTS.slice(0,INITIAL_PROJECTS).map(proj).join('');
-const rest=PROJECTS.slice(INITIAL_PROJECTS), inner=$('more')?$('more').firstElementChild:null;
-if(rest.length){
-  $('projectsMore').innerHTML=rest.map(proj).join('');
-  inner.inert=true;                       /* hidden links: not focusable, not read by screen readers */
-  $('toggle').hidden=false;
-  $('toggle').onclick=()=>{
-    const open=$('toggle').getAttribute('aria-expanded')!=='true';
-    $('toggle').setAttribute('aria-expanded',open);
-    $('more').classList.toggle('open',open);
-    inner.inert=!open;
-    $('toggleTxt').textContent=open?'Show Fewer Projects':'View All Projects';
-    if(open)inner.querySelectorAll('.rv').forEach((e,i)=>{e.style.setProperty('--i',i);requestAnimationFrame(()=>e.classList.add('on'))});
-  };
-}else $('more').remove();
+    const proj = p => `<a class="item rv" href="${esc(p.url)}"${ext(p.url)}><span class="ico">${ICONS[p.icon] || ICONS.link}</span><span class="txt"><b>${esc(p.title)}</b><small title="${esc(p.desc)}">${esc(p.desc)}</small></span><span class="arr go">${ICONS.ext}</span></a>`;
+    $('projects').innerHTML = PROJECTS.slice(0, INITIAL_PROJECTS).map(proj).join('');
+    const rest = PROJECTS.slice(INITIAL_PROJECTS), inner = $('more') ? $('more').firstElementChild : null;
+    if (rest.length) {
+      $('projectsMore').innerHTML = rest.map(proj).join('');
+      inner.inert = true;                       /* hidden links: not focusable, not read by screen readers */
+      $('toggle').hidden = false;
+      $('toggle').onclick = () => {
+        const open = $('toggle').getAttribute('aria-expanded') !== 'true';
+        $('toggle').setAttribute('aria-expanded', open);
+        $('more').classList.toggle('open', open);
+        inner.inert = !open;
+        $('toggleTxt').textContent = open ? 'Show Fewer Projects' : 'View All Projects';
+        if (open) inner.querySelectorAll('.rv').forEach((e, i) => { e.style.setProperty('--i', i); requestAnimationFrame(() => e.classList.add('on')) });
+      };
+    } else $('more').remove();
 
-$('connect').innerHTML=CONNECT.map(c=>`<a class="soc rv" style="--c:${c.color}" href="${esc(c.url)}"${ext(c.url)} aria-label="${esc(c.label)}${c.sub?": "+esc(c.sub):""}">${ICONS[c.icon]}<span>${esc(c.label)}${c.sub?`<small>${esc(c.sub)}</small>`:""}</span></a>`).join('');
+    $('connect').innerHTML = CONNECT.map(c => `<a class="soc rv" style="--c:${c.color}" href="${esc(c.url)}"${ext(c.url)} aria-label="${esc(c.label)}${c.sub ? ": " + esc(c.sub) : ""}">${ICONS[c.icon]}<span>${esc(c.label)}${c.sub ? `<small>${esc(c.sub)}</small>` : ""}</span></a>`).join('');
 
-/* Staggered reveal; everything becomes visible even if IntersectionObserver is unavailable */
-const rvs=[...document.querySelectorAll('.rv')].filter(e=>!e.closest('#more'));
-const groups=new Map();rvs.forEach(e=>{const g=e.parentElement;e.style.setProperty('--i',groups.get(g)||0);groups.set(g,(groups.get(g)||0)+1)});
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.1,rootMargin:'0px 0px -20px 0px'});
-  rvs.forEach(e=>io.observe(e));
-}else rvs.forEach(e=>e.classList.add('on'));
+    /* Staggered reveal; everything becomes visible even if IntersectionObserver is unavailable */
+    const rvs = [...document.querySelectorAll('.rv')].filter(e => !e.closest('#more'));
+    const groups = new Map(); rvs.forEach(e => { const g = e.parentElement; e.style.setProperty('--i', groups.get(g) || 0); groups.set(g, (groups.get(g) || 0) + 1) });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target) } }), { threshold: .1, rootMargin: '0px 0px -20px 0px' });
+      rvs.forEach(e => io.observe(e));
+    } else rvs.forEach(e => e.classList.add('on'));
 
-/* Toast, clipboard, share */
-let tt;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
-async function copyText(text){
-  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true}}catch(e){}
-  try{const a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,text.length);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
-}
-async function copyWithToast(text,msg){toast(await copyText(text)?msg:'Copy failed. Please copy the link manually.')}
-document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-copy]');if(!b)return;
-  if(await copyText(b.dataset.copy)){
-    toast('Link copied');
-    const old=b.innerHTML,lbl=b.getAttribute('aria-label');
-    b.innerHTML=ICONS.check;b.classList.add('ok');b.setAttribute('aria-label','Link copied');
-    setTimeout(()=>{b.innerHTML=old;b.classList.remove('ok');b.setAttribute('aria-label',lbl)},1600);
-  }else toast('Copy failed. Please copy the link manually.');
-});
-$('share').onclick=async()=>{
-  const d={title:document.title,text:'Developer resources and projects by Subham Kumar Mallick',url:pageUrl()};
-  if(navigator.share){try{await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}}
-  copyWithToast(d.url,'Page link copied');
-};
-</script>
+    /* Toast, clipboard, share */
+    let tt;
+    function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200) }
+    async function copyText(text) {
+      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true } } catch (e) { }
+      try { const a = document.createElement('textarea'); a.value = text; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, text.length); const ok = document.execCommand('copy'); a.remove(); return ok } catch (e) { return false }
+    }
+    async function copyWithToast(text, msg) { toast(await copyText(text) ? msg : 'Copy failed. Please copy the link manually.') }
+    document.addEventListener('click', async e => {
+      const b = e.target.closest('[data-copy]'); if (!b) return;
+      if (await copyText(b.dataset.copy)) {
+        toast('Link copied');
+        const old = b.innerHTML, lbl = b.getAttribute('aria-label');
+        b.innerHTML = ICONS.check; b.classList.add('ok'); b.setAttribute('aria-label', 'Link copied');
+        setTimeout(() => { b.innerHTML = old; b.classList.remove('ok'); b.setAttribute('aria-label', lbl) }, 1600);
+      } else toast('Copy failed. Please copy the link manually.');
+    });
+    $('share').onclick = async () => {
+      const d = { title: document.title, text: 'Developer resources and projects by Subham Kumar Mallick', url: pageUrl() };
+      if (navigator.share) { try { await navigator.share(d); return } catch (e) { if (e.name === 'AbortError') return } }
+      copyWithToast(d.url, 'Page link copied');
+    };
+  </script>
 </body>
+
 </html>
