@@ -25,7 +25,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+document.documentElement.classList.add("js");
+try {
+  var _co = JSON.parse(sessionStorage.getItem("sk-circle-origin") || "null");
+  if (_co && Date.now() - _co.t < 3000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var _r = Math.ceil(Math.hypot(Math.max(_co.x, innerWidth - _co.x), Math.max(_co.y, innerHeight - _co.y)));
+    document.documentElement.style.setProperty("--cx", _co.x + "px");
+    document.documentElement.style.setProperty("--cy", _co.y + "px");
+    document.documentElement.style.setProperty("--cr", _r + "px");
+    document.documentElement.classList.add("circle-enter");
+  }
+  sessionStorage.removeItem("sk-circle-origin");
+} catch (_) {}
+</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 

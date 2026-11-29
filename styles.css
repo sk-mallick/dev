@@ -126,6 +126,37 @@ body.page-leaving {
   opacity: 0;
 }
 
+/* Circular grow transition (Index <-> About; stays behind fixed navbar) */
+.circle-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--cx, 50%) var(--cy, 50%), var(--onyx) 0%, var(--smoky-black) 52%);
+  clip-path: circle(0px at var(--cx, 50%) var(--cy, 50%));
+  transition: clip-path 320ms var(--ease-app);
+  will-change: clip-path;
+}
+
+.circle-wipe.grow {
+  clip-path: circle(var(--cr, 150vmax) at var(--cx, 50%) var(--cy, 50%));
+}
+
+html.circle-enter .sidebar,
+html.circle-enter .main-card {
+  animation: circleReveal 440ms var(--ease-app) both;
+}
+
+@keyframes circleReveal {
+  from {
+    clip-path: circle(0px at var(--cx, 50%) var(--cy, 50%));
+  }
+
+  to {
+    clip-path: circle(var(--cr, 150vmax) at var(--cx, 50%) var(--cy, 50%));
+  }
+}
+
 a {
   color: inherit;
   text-decoration: none;

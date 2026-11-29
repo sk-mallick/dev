@@ -20,13 +20,29 @@
     content="Open-source developer tools, GitHub repositories and selected web projects by Subham Kumar Mallick.">
   <meta property="og:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
   <meta name="twitter:card" content="summary">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var _co = JSON.parse(sessionStorage.getItem("sk-circle-origin") || "null");
+      if (_co && Date.now() - _co.t < 3000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var _r = Math.ceil(Math.hypot(Math.max(_co.x, innerWidth - _co.x), Math.max(_co.y, innerHeight - _co.y)));
+        document.documentElement.style.setProperty("--cx", _co.x + "px");
+        document.documentElement.style.setProperty("--cy", _co.y + "px");
+        document.documentElement.style.setProperty("--cr", _r + "px");
+        document.documentElement.classList.add("circle-enter");
+      }
+      sessionStorage.removeItem("sk-circle-origin");
+    } catch (_) {}
+  </script>
   <meta name="twitter:title" content="Code Master SK | Developer Resources &amp; Projects">
   <meta name="twitter:description"
     content="Open-source developer tools, GitHub repositories and selected web projects by Subham Kumar Mallick.">
   <meta name="twitter:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23191919'/%3E%3Ctext x='50' y='66' font-size='52' font-family='sans-serif' font-weight='900' fill='%23fff1b8' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://sk-mallick.site/","mainEntity":{"@type":"Person","name":"Subham Kumar Mallick","alternateName":"@codemaster_sk","url":"https://sk-mallick.site/","jobTitle":"Software Developer & AI Automation Builder","address":{"@type":"PostalAddress","addressLocality":"Bhubaneswar","addressCountry":"IN"},"sameAs":["https://github.com/sk-mallick","https://in.linkedin.com/in/subham-kumar-mallick","https://www.instagram.com/codemaster_sk/"]}}
 </script>
@@ -640,25 +656,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px 16px;
+      gap: 8px 12px;
       flex-wrap: wrap;
       color: var(--mut);
-      font-size: .76rem;
-      line-height: 1.5
+      font-size: 13px;
+      line-height: 1.6
     }
 
     footer b {
       color: var(--ink);
-      font-weight: 600
+      font-weight: 500
     }
 
     .fnav {
       display: none;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 14px;
-      font-size: .78rem;
-      font-weight: 500
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 400
     }
 
     .fnav a {
@@ -669,12 +685,13 @@
       color: var(--dork)
     }
 
-    /* Fixed Bottom Navigation Bar (matches About, Contact & Legal pages) */
+    /* Fixed Bottom Navigation Bar (pixel-matched to About, Contact & Legal pages) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       width: 100%;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: rgba(255, 253, 247, .94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -686,8 +703,7 @@
     }
 
     .bottom-nav-list {
-      max-width: 760px;
-      margin: 0 auto;
+      margin: 0;
       list-style: none;
       padding: 0 8px;
       display: flex;
@@ -697,26 +713,40 @@
     }
 
     .bottom-nav-link {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 46px;
       padding: 0 12px;
-      color: var(--mut);
+      border-radius: 10px;
+      color: #3B362E;
       font-size: 13.5px;
-      font-weight: 500
+      font-weight: 500;
+      line-height: 1.65
     }
 
     .bottom-nav-link.active,
     .bottom-nav-link[aria-current="page"] {
       color: var(--dork);
-      font-weight: 700
+      font-weight: 600
     }
 
-    @media(max-width:380px) {
+    @media(min-width:580px) {
+      .bottom-nav-list {
+        gap: 16px
+      }
+
+      .bottom-nav-link {
+        font-size: 14.5px;
+        padding: 0 12px
+      }
+    }
+
+    @media(max-width:360px) {
       .bottom-nav-link {
         font-size: 12.5px;
-        padding: 0 8px
+        padding: 0 7px
       }
     }
 
@@ -792,6 +822,34 @@
       visibility: visible;
       transform: translate(-50%, 0);
       transition: opacity .25s var(--e), transform .25s var(--e), visibility 0s
+    }
+
+    .circle-wipe {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--cx, 50%) var(--cy, 50%), var(--cream) 0%, var(--bg) 52%);
+      clip-path: circle(0px at var(--cx, 50%) var(--cy, 50%));
+      transition: clip-path 320ms var(--e);
+      will-change: clip-path
+    }
+
+    .circle-wipe.grow {
+      clip-path: circle(var(--cr, 150vmax) at var(--cx, 50%) var(--cy, 50%))
+    }
+
+    html.circle-enter .wrap {
+      animation: circleReveal 440ms var(--e) both
+    }
+
+    @keyframes circleReveal {
+      from {
+        clip-path: circle(0px at var(--cx, 50%) var(--cy, 50%))
+      }
+      to {
+        clip-path: circle(var(--cr, 150vmax) at var(--cx, 50%) var(--cy, 50%))
+      }
     }
 
     .js .rv {
@@ -1266,6 +1324,39 @@
       if (navigator.share) { try { await navigator.share(d); return } catch (e) { if (e.name === 'AbortError') return } }
       copyWithToast(d.url, 'Page link copied');
     };
+
+    /* Circular grow transition (Index <-> About) */
+    (() => {
+      if (document.documentElement.classList.contains('circle-enter')) {
+        const clearCircle = () => document.documentElement.classList.remove('circle-enter');
+        const wrapEl = document.querySelector('.wrap');
+        if (wrapEl) wrapEl.addEventListener('animationend', clearCircle, { once: true });
+        setTimeout(clearCircle, 520);
+      }
+      const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.addEventListener('pageshow', () => {
+        document.querySelectorAll('.circle-wipe').forEach(el => el.remove());
+      });
+      if (rm) return;
+      document.addEventListener('click', e => {
+        const link = e.target.closest('a[href="about.html"], a[href="./about.html"]');
+        if (!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        const rect = link.getBoundingClientRect();
+        const x = Math.round(rect.left + rect.width / 2);
+        const y = Math.round(rect.top + rect.height / 2);
+        const r = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+        try { sessionStorage.setItem('sk-circle-origin', JSON.stringify({ x, y, t: Date.now() })); } catch (_) { }
+        const wipe = document.createElement('div');
+        wipe.className = 'circle-wipe';
+        wipe.style.setProperty('--cx', x + 'px');
+        wipe.style.setProperty('--cy', y + 'px');
+        wipe.style.setProperty('--cr', r + 'px');
+        document.body.appendChild(wipe);
+        requestAnimationFrame(() => requestAnimationFrame(() => wipe.classList.add('grow')));
+        setTimeout(() => { location.href = link.href; }, 300);
+      });
+    })();
   </script>
 </body>
 

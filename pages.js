@@ -16,7 +16,39 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const supportsCrossDocVT = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('view-transition-name: root');
 window.addEventListener('pageshow', () => {
   document.body.classList.remove('page-leaving');
+  document.querySelectorAll('.circle-wipe').forEach(el => el.remove());
 });
+
+/* Clean up circular reveal class after animation so position:sticky works normally */
+if (document.documentElement.classList.contains('circle-enter')) {
+  const clearCircle = () => document.documentElement.classList.remove('circle-enter');
+  const cardEl = document.querySelector('.main-card');
+  if (cardEl) cardEl.addEventListener('animationend', clearCircle, { once: true });
+  setTimeout(clearCircle, 520);
+}
+
+/* Circular grow transition when navigating from About -> Home */
+if (!prefersReducedMotion && document.querySelector('[data-page="about"]')) {
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href="index.html"], a[href="./index.html"]');
+    if (!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const rect = link.getBoundingClientRect();
+    const x = Math.round(rect.left + rect.width / 2);
+    const y = Math.round(rect.top + rect.height / 2);
+    const r = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+    try { sessionStorage.setItem('sk-circle-origin', JSON.stringify({ x, y, t: Date.now() })); } catch (_) {}
+    const wipe = document.createElement('div');
+    wipe.className = 'circle-wipe';
+    wipe.style.setProperty('--cx', x + 'px');
+    wipe.style.setProperty('--cy', y + 'px');
+    wipe.style.setProperty('--cr', r + 'px');
+    document.body.appendChild(wipe);
+    requestAnimationFrame(() => requestAnimationFrame(() => wipe.classList.add('grow')));
+    setTimeout(() => { location.href = link.href; }, 300);
+  });
+}
 
 if (!prefersReducedMotion && !supportsCrossDocVT) {
   document.addEventListener('click', e => {
