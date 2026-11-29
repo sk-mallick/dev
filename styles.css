@@ -454,17 +454,6 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   color: var(--orange-yellow-crayola);
   font-weight: 600;
 }
-.navbar-link.active::after,
-.navbar-link[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 6px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: var(--text-gradient-yellow);
-}
 
 /* ---------- Page Sections / Tab Panels ---------- */
 [data-page] { display: none; }
