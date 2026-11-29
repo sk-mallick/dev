@@ -37,7 +37,7 @@
         document.documentElement.classList.add("circle-enter");
       }
       sessionStorage.removeItem("sk-circle-origin");
-    } catch (_) {}
+    } catch (_) { }
   </script>
   <meta name="twitter:title" content="Code Master SK | Developer Resources &amp; Projects">
   <meta name="twitter:description"
@@ -196,23 +196,100 @@
       padding: 3px;
       background: var(--orange);
       box-shadow: 0 0 0 4px var(--cream);
+      cursor: pointer;
       animation: pop .5s var(--e) both
     }
 
-    .avatar img,
-    .avatar span {
+    .avatar-inner {
+      position: relative;
       width: 100%;
       height: 100%;
       border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--bg);
+      background: var(--cream);
+      display: grid;
+      place-items: center
+    }
+
+    .avatar-inner>img {
+      width: 100%;
+      height: 100%;
+      display: block;
       object-fit: cover;
       object-position: center 18%;
-      background: var(--cream);
-      border: 2px solid var(--bg);
-      display: grid;
-      place-items: center;
+      transition: filter 440ms var(--e), transform 440ms var(--e);
+      will-change: filter, transform
+    }
+
+    .avatar-inner>span {
       font-weight: 900;
       font-size: 1.6rem;
       color: var(--dork)
+    }
+
+    .avatar.is-drawing .avatar-inner>img {
+      filter: blur(7px);
+      transform: scale(1.07)
+    }
+
+    .avatar-logo {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 82% 18%, rgba(255, 146, 46, .34), transparent 60%), linear-gradient(145deg, rgba(39, 36, 32, .86), rgba(20, 19, 17, .92));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 380ms var(--e)
+    }
+
+    .avatar.is-drawing .avatar-logo {
+      opacity: 1
+    }
+
+    .avatar.is-erasing .avatar-logo {
+      opacity: 0;
+      transition: opacity 400ms var(--e) 180ms
+    }
+
+    .avatar-logo svg {
+      width: 78%;
+      height: 78%;
+      display: block
+    }
+
+    .avatar-logo .sk-p {
+      stroke-dasharray: 104;
+      stroke-dashoffset: 104;
+      transition: none
+    }
+
+    .avatar.is-drawing .avatar-logo .sk-p {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 560ms var(--e)
+    }
+
+    .avatar.is-drawing .avatar-logo .sk-p2 {
+      transition-delay: 110ms
+    }
+
+    .avatar.is-drawing .avatar-logo .sk-p3 {
+      transition-delay: 210ms
+    }
+
+    .avatar.is-erasing .avatar-logo .sk-p {
+      stroke-dashoffset: -104;
+      transition: stroke-dashoffset 460ms var(--e)
+    }
+
+    .avatar.is-erasing .avatar-logo .sk-p2 {
+      transition-delay: 60ms
+    }
+
+    .avatar.is-erasing .avatar-logo .sk-p3 {
+      transition-delay: 110ms
     }
 
     .profile>*:not(.avatar) {
@@ -873,6 +950,7 @@
       from {
         clip-path: circle(0px at var(--cx, 50%) var(--cy, 50%))
       }
+
       to {
         clip-path: circle(var(--cr, 150vmax) at var(--cx, 50%) var(--cy, 50%))
       }
@@ -1086,9 +1164,30 @@
 
     <main id="top">
       <section class="profile" aria-label="Profile">
-        <div class="avatar" id="avatar"><img id="avatarImg" src="https://sk-mallick.github.io/codemaster-sk/Profile.png"
-            width="100" height="100" alt="Subham Kumar Mallick" decoding="async" referrerpolicy="no-referrer"
-            onerror="this.parentNode.innerHTML='<span aria-label=&quot;SK monogram&quot;>SK</span>'"></div>
+        <div class="avatar" id="avatar" title="Subham Kumar Mallick — Code Master SK">
+          <div class="avatar-inner">
+            <img id="avatarImg" src="assets/images/profile.webp" width="100" height="100" alt="Subham Kumar Mallick"
+              fetchpriority="high" decoding="async"
+              onerror="this.parentNode.innerHTML='<span aria-label=&quot;SK monogram&quot;>SK</span>'">
+            <div class="avatar-logo" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none">
+                <defs>
+                  <linearGradient id="avSkAcc" x1="56" y1="26" x2="82" y2="74" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFE36A" />
+                    <stop offset="100%" stop-color="#FF922E" />
+                  </linearGradient>
+                </defs>
+                <path class="sk-p sk-p1" pathLength="100"
+                  d="M44 35.5C44 31 39.5 28 33 28C26 28 21.5 31.5 21.5 37C21.5 43 26.5 45.5 33.5 47.5C40.5 49.5 45 52.5 45 59C45 66 39.5 70 32 70C25.5 70 21 66.8 20.5 62"
+                  stroke="#FFF1B8" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="sk-p sk-p2" pathLength="100" d="M57 28V70" stroke="#FFF1B8" stroke-width="8.5"
+                  stroke-linecap="round" />
+                <path class="sk-p sk-p3" pathLength="100" d="M78.5 29.5L59.5 49L79 70" stroke="url(#avSkAcc)"
+                  stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
         <h1 id="name">Subham Kumar Mallick</h1>
         <a class="handle" id="handle" href="https://www.instagram.com/codemaster_sk/" target="_blank"
           rel="noopener noreferrer" aria-label="Instagram: @codemaster_sk"><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1214,7 +1313,7 @@
         role: "Software Developer | AI & Automation",
         bio: "Building real-world digital solutions and open-source tools.",
         location: "Bhubaneswar, India",
-        photo: "https://sk-mallick.github.io/codemaster-sk/Profile.png", // hosted photo; static <img> in the HTML must match
+        photo: "assets/images/profile.webp", // local compressed WebP photo (5.6 KB)
       }
     };
     const RESOURCES = [
@@ -1398,6 +1497,36 @@
         setTimeout(() => { location.href = link.href; }, 300);
       });
     })();
+    /* Professional SVG stroke-draw & one-side erase SK logo over blurred avatar */
+    (() => {
+      const av = $('avatar');
+      if (!av || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let t1 = 0, t2 = 0, t3 = 0, busy = false;
+      const clearAll = () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
+      const play = () => {
+        if (busy) return;
+        busy = true;
+        av.classList.remove('is-erasing');
+        void av.offsetWidth;
+        av.classList.add('is-drawing');
+        t1 = setTimeout(() => {
+          av.classList.remove('is-drawing');
+          av.classList.add('is-erasing');
+          t2 = setTimeout(() => {
+            av.classList.remove('is-erasing');
+            busy = false;
+            t3 = setTimeout(() => { if (!document.hidden) play(); else t3 = setTimeout(play, 10000); }, 10000);
+          }, 600);
+        }, 1900);
+      };
+      t3 = setTimeout(play, 350);
+      av.addEventListener('click', () => {
+        if (busy) return;
+        clearAll();
+        play();
+      });
+    })();
+
     /* Mobile fallback for HitWebCounter (fixes phones blocking its text/html MIME header) */
     (() => {
       const img = $('hwcImg');
