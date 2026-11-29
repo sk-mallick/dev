@@ -119,129 +119,21 @@
       margin: 0 auto
     }
 
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      margin: 0 calc(max(16px, env(safe-area-inset-right)) * -1) 0 calc(max(16px, env(safe-area-inset-left)) * -1);
-      padding: calc(10px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
-    }
-
-    .site-header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 248, 223, .94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 4px 16px rgba(25, 25, 25, .06);
-      opacity: var(--p, 0);
-      pointer-events: none;
-      z-index: -1
-    }
-
-    .header-in {
-      max-width: 760px;
-      margin: 0 auto;
+    header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px
-    }
-
-    .header-left {
-      position: relative;
-      flex: 1;
-      min-width: 0;
-      height: 44px;
-      display: flex;
-      align-items: center
+      padding: calc(10px + env(safe-area-inset-top)) 0 10px;
+      animation: fade .4s var(--e) both
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
       font-size: .84rem;
-      letter-spacing: .05em;
-      opacity: calc(1 - min(1, var(--p, 0) * 1.8));
-      transform: translateY(calc(var(--p, 0) * -6px));
-      will-change: opacity, transform
-    }
-
-    .site-header.is-collapsed .brand {
-      pointer-events: none
-    }
-
-    .compact-id {
-      position: absolute;
-      inset: 0 auto 0 0;
-      max-width: 100%;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      opacity: clamp(0, (var(--p, 0) - .35) * 1.6, 1);
-      transform: translateY(calc((1 - clamp(0, (var(--p, 0) - .35) * 1.6, 1)) * 8px));
-      pointer-events: none;
-      will-change: opacity, transform
-    }
-
-    .site-header.is-collapsed .compact-id {
-      pointer-events: auto
-    }
-
-    .compact-av {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      padding: 2px;
-      background: var(--orange);
-      flex: none;
-      display: grid;
-      place-items: center
-    }
-
-    .compact-av img,
-    .compact-av span {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 18%;
-      background: var(--cream);
-      border: 1.5px solid var(--bg);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: .72rem;
-      color: var(--dork)
-    }
-
-    .compact-meta {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.18
-    }
-
-    .compact-meta b {
-      font-size: .9rem;
-      font-weight: 800;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis
-    }
-
-    .compact-meta small {
-      font-size: .73rem;
-      font-weight: 600;
-      color: var(--dork);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis
+      letter-spacing: .05em
     }
 
     .mark {
@@ -290,10 +182,7 @@
       padding: 3px;
       background: var(--orange);
       box-shadow: 0 0 0 4px var(--cream);
-      transform-origin: center top;
-      transform: translateY(calc(var(--p, 0) * -10px)) scale(calc(1 - var(--p, 0) * .42));
-      opacity: clamp(0, 1 - var(--p, 0) * 1.15, 1);
-      will-change: transform, opacity
+      animation: pop .5s var(--e) both
     }
 
     .avatar img,
@@ -309,8 +198,7 @@
       place-items: center;
       font-weight: 900;
       font-size: 1.6rem;
-      color: var(--dork);
-      animation: pop .5s var(--e) both
+      color: var(--dork)
     }
 
     .profile>*:not(.avatar) {
@@ -747,26 +635,30 @@
 
     footer {
       border-top: 1px solid var(--line);
-      margin-top: 4px;
+      margin-top: 8px;
       padding: 14px 0 18px;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+      flex-wrap: wrap;
       color: var(--mut);
-      font-size: .74rem;
-      line-height: 1.6
+      font-size: .76rem;
+      line-height: 1.5
     }
 
     footer b {
-      color: var(--ink)
+      color: var(--ink);
+      font-weight: 600
     }
 
     .fnav {
-      display: flex;
+      display: none;
       flex-wrap: wrap;
-      justify-content: center;
+      align-items: center;
       gap: 6px 14px;
-      margin-bottom: 8px;
       font-size: .78rem;
-      font-weight: 650
+      font-weight: 500
     }
 
     .fnav a {
@@ -831,6 +723,14 @@
     @media(min-width:1024px) {
       body {
         padding-bottom: env(safe-area-inset-bottom)
+      }
+
+      footer {
+        justify-content: space-between
+      }
+
+      .fnav {
+        display: flex
       }
 
       .bottom-nav {
@@ -1024,12 +924,6 @@
       html {
         scroll-behavior: auto
       }
-
-      .avatar,
-      .brand,
-      .compact-id {
-        transform: none !important
-      }
     }
 
     /* visitor counter (hitwebcounter badge) */
@@ -1093,17 +987,9 @@
 </head>
 
 <body>
-  <header class="site-header" id="siteHeader">
-    <div class="header-in">
-      <div class="header-left">
-        <a class="brand" href="#top" aria-label="Code Master SK"><span class="mark">SK</span>CODE MASTER SK</a>
-        <a class="compact-id" href="#top" aria-label="Back to top — Code Master SK">
-          <span class="compact-av"><img src="https://sk-mallick.github.io/codemaster-sk/Profile.png" width="36"
-              height="36" alt="" decoding="async" referrerpolicy="no-referrer"
-              onerror="this.parentNode.innerHTML='<span>SK</span>'"></span>
-          <span class="compact-meta"><b>Code Master SK</b><small>Software Developer</small></span>
-        </a>
-      </div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="Code Master SK"><span class="mark">SK</span>CODE MASTER SK</a>
       <button class="icon-btn" id="share" type="button" aria-label="Share this page"><svg viewBox="0 0 24 24"
           aria-hidden="true">
           <circle cx="18" cy="5" r="3" />
@@ -1111,9 +997,8 @@
           <circle cx="18" cy="19" r="3" />
           <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
         </svg></button>
-    </div>
-  </header>
-  <div class="wrap">
+    </header>
+
     <main id="top">
       <section class="profile" aria-label="Profile">
         <div class="avatar" id="avatar"><img id="avatarImg" src="https://sk-mallick.github.io/codemaster-sk/Profile.png"
@@ -1206,14 +1091,12 @@
     </main>
 
     <footer>
+      <span>© <span id="year">2026</span> <b>Code Master SK</b></span>
       <nav class="fnav" aria-label="Footer navigation">
-        <a href="#top">Home</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
         <a href="legal.html">Privacy &amp; Terms</a>
       </nav>
-      <b>Designed &amp; Developed by Code Master SK</b><br>
-      Build • Design • Innovate · © <span id="year">2026</span> Code Master SK
     </footer>
   </div>
 
@@ -1383,25 +1266,6 @@
       if (navigator.share) { try { await navigator.share(d); return } catch (e) { if (e.name === 'AbortError') return } }
       copyWithToast(d.url, 'Page link copied');
     };
-
-    /* WhatsApp-inspired continuous scroll-collapsing profile header (zero layout shift) */
-    (() => {
-      const hdr = $('siteHeader');
-      if (!hdr) return;
-      const root = document.documentElement;
-      const RANGE = 170;
-      let raf = 0;
-      const update = () => {
-        raf = 0;
-        const p = Math.min(1, Math.max(0, window.scrollY / RANGE));
-        root.style.setProperty('--p', p.toFixed(4));
-        hdr.classList.toggle('is-collapsed', p >= 0.55);
-      };
-      const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-      update();
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-    })();
   </script>
 </body>
 
