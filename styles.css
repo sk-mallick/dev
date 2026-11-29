@@ -50,7 +50,6 @@
 
   /* Unified Motion System */
   --ease-app: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-press: 120ms;
   --t-fast: 180ms ease;
   --t-icon: 200ms var(--ease-app);
   --t-base: 240ms var(--ease-app);
@@ -324,7 +323,6 @@ button {
   align-items: center;
   gap: 6px;
   z-index: 2;
-  transition: var(--t-fast);
 }
 .info_more-btn::before {
   content: "";
@@ -333,10 +331,7 @@ button {
   border-radius: inherit;
   background: var(--bg-gradient-jet);
   z-index: -1;
-  transition: var(--t-fast);
 }
-.info_more-btn:hover { background: var(--bg-gradient-yellow-1); }
-.info_more-btn:hover::before { background: var(--bg-gradient-yellow-2); }
 .info_more-btn span { display: none; }
 .info_more-btn svg { transition: transform var(--t-icon); }
 .sidebar.active .info_more-btn svg { transform: rotate(180deg); }
@@ -370,9 +365,7 @@ button {
   color: var(--onyx);
   font-size: 13.5px;
   font-weight: 600;
-  transition: opacity var(--t-fast), transform var(--t-press) var(--ease-app);
 }
-.hub-back:active { transform: scale(0.98); }
 
 .contacts-list {
   display: grid;
@@ -419,10 +412,6 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   background: var(--onyx);
   border: 1px solid var(--jet);
   color: var(--light-gray-70);
-  transition: color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
-}
-.social-link:hover {
-  color: var(--light-gray);
 }
 
 /* ---------- Integrated Navbar (Mobile Bottom Glass -> Desktop Top-Right) ---------- */
@@ -459,9 +448,7 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   color: var(--light-gray);
   font-size: 13.5px;
   font-weight: 500;
-  transition: color var(--t-fast), background var(--t-fast), transform var(--t-press) var(--ease-app);
 }
-.navbar-link:active { transform: scale(0.96); }
 .navbar-link.active,
 .navbar-link[aria-current="page"] {
   color: var(--orange-yellow-crayola);
@@ -614,9 +601,7 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   color: var(--smoky-black);
   font-size: 14px;
   font-weight: 600;
-  transition: filter var(--t-fast), transform var(--t-fast);
 }
-.btn-gold:hover { opacity: 0.92; }
 
 .btn-bevel {
   position: relative;
@@ -632,7 +617,6 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   font-size: 14px;
   font-weight: 500;
   z-index: 1;
-  transition: var(--t-fast);
 }
 .btn-bevel::before {
   content: "";
@@ -641,10 +625,7 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   border-radius: inherit;
   background: var(--bg-gradient-jet);
   z-index: -1;
-  transition: var(--t-fast);
 }
-.btn-bevel:hover { background: var(--bg-gradient-yellow-1); }
-.btn-bevel:hover::before { background: var(--bg-gradient-yellow-2); }
 .btn-bevel.copied { color: var(--success-green); }
 
 .feat-note {
@@ -674,7 +655,6 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   border-radius: var(--radius-md);
   background: var(--border-gradient-onyx);
   z-index: 1;
-  transition: transform var(--t-fast);
 }
 .mini-project::before {
   content: "";
@@ -683,9 +663,7 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   border-radius: inherit;
   background: var(--bg-gradient-jet);
   z-index: -1;
-  transition: var(--t-fast);
 }
-.mini-project:hover .mini-project-txt strong { color: var(--orange-yellow-crayola); }
 .mini-project-txt { min-width: 0; flex: 1; overflow: hidden; }
 .mini-project-txt strong {
   display: block;
@@ -721,10 +699,6 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   color: var(--white-2);
   font-size: 14px;
   font-weight: 500;
-  transition: border-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
-}
-.connect-pill:hover {
-  color: var(--orange-yellow-crayola);
 }
 .connect-pill svg { color: var(--orange-yellow-crayola); }
 .connect-pill small {
@@ -872,21 +846,6 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
-}
-
-/* Touch press micro-interactions */
-.info_more-btn:active,
-.social-link:active,
-.form-btn:active:not(:disabled),
-.pill-tabs a:active,
-.map-activate-btn:active {
-  transform: scale(0.97);
-}
-
-/* Desktop-only hover feedback (never sticks on touch screens) */
-@media (hover: hover) and (pointer: fine) {
-  .navbar-link:hover { color: var(--white-1); }
-  .hub-back:hover { opacity: 0.9; }
 }
 
 /* ---------- Portfolio Project Cards (Reference Visuals) ---------- */
@@ -1043,7 +1002,6 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   font-size: 13px;
   font-weight: 500;
 }
-.map-activate-btn:hover { border-color: var(--orange-yellow-crayola); }
 
 .form-grid {
   display: grid;
@@ -1109,7 +1067,6 @@ textarea.form-input {
   font-weight: 500;
   box-shadow: var(--shadow-3);
   z-index: 1;
-  transition: var(--t-fast);
 }
 .form-btn::before {
   content: "";
@@ -1118,10 +1075,7 @@ textarea.form-input {
   background: var(--bg-gradient-jet);
   border-radius: inherit;
   z-index: -1;
-  transition: var(--t-fast);
 }
-.form-btn:hover:not(:disabled) { background: var(--bg-gradient-yellow-1); }
-.form-btn:hover:not(:disabled)::before { background: var(--bg-gradient-yellow-2); }
 .form-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .form-status {
@@ -1148,9 +1102,7 @@ textarea.form-input {
   font-size: 13.5px;
   font-weight: 500;
   text-decoration: none;
-  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast), transform var(--t-press) var(--ease-app);
 }
-.pill-tabs a:hover,
 .pill-tabs a.active {
   border-color: var(--orange-yellow-crayola);
   background: var(--orange-yellow-crayola);
