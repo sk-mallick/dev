@@ -5,9 +5,9 @@
 ## Site Overview
 
 - [Home — Developer Resources & Projects](https://sk-mallick.site/): Main hub featuring open-source developer tools, selected live client & educational web projects, social links, and contact shortcuts.
-- [About Subham Kumar Mallick](https://sk-mallick.site/about.html): Biography, services (Website Development, UI/UX Design, Web Applications, Digital Solutions), Education & Experience timeline (B.Tech CSE at Trident Academy of Technology, 2023–2027), and technical skills.
-- [Contact Code Master SK](https://sk-mallick.site/contact.html): Project inquiries, web development, student portals, AI workflow automation, open-source support, and location in Bhubaneswar, Odisha, India.
-- [Privacy Policy & Terms of Use](https://sk-mallick.site/legal.html): Privacy disclosures, Google AdSense advertising cookie policy, and Terms of Use for sk-mallick.site.
+- [About Subham Kumar Mallick](https://sk-mallick.site/about): Biography, services (Website Development, UI/UX Design, Web Applications, Digital Solutions), Education & Experience timeline (B.Tech CSE at Trident Academy of Technology, 2023–2027), and technical skills.
+- [Contact Code Master SK](https://sk-mallick.site/contact): Project inquiries, web development, student portals, AI workflow automation, open-source support, and location in Bhubaneswar, Odisha, India.
+- [Privacy Policy & Terms of Use](https://sk-mallick.site/legal): Privacy disclosures, Google AdSense advertising cookie policy, and Terms of Use for sk-mallick.site.
 
 ## Featured Open-Source Resource
 

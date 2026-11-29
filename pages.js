@@ -30,7 +30,7 @@ if (document.documentElement.classList.contains('circle-enter')) {
 /* Circular grow transition when navigating from About -> Home */
 if (!prefersReducedMotion && document.querySelector('[data-page="about"]')) {
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href="index.html"], a[href="./index.html"]');
+    const link = e.target.closest('a[href="/"], a[href="index.html"], a[href="./index.html"]');
     if (!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     e.stopImmediatePropagation();

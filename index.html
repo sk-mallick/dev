@@ -1156,9 +1156,9 @@
     <footer>
       <span>© <span id="year">2026</span> <b>Code Master SK</b></span>
       <nav class="fnav" aria-label="Footer navigation">
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="legal.html">Privacy &amp; Terms</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/legal">Privacy &amp; Terms</a>
       </nav>
     </footer>
   </div>
@@ -1166,9 +1166,9 @@
   <nav class="bottom-nav" aria-label="Main navigation">
     <ul class="bottom-nav-list">
       <li><a class="bottom-nav-link active" href="#top" aria-current="page">Home</a></li>
-      <li><a class="bottom-nav-link" href="about.html">About</a></li>
-      <li><a class="bottom-nav-link" href="contact.html">Contact</a></li>
-      <li><a class="bottom-nav-link" href="legal.html">Privacy &amp; Terms</a></li>
+      <li><a class="bottom-nav-link" href="/about">About</a></li>
+      <li><a class="bottom-nav-link" href="/contact">Contact</a></li>
+      <li><a class="bottom-nav-link" href="/legal">Privacy &amp; Terms</a></li>
     </ul>
   </nav>
 
@@ -1344,7 +1344,7 @@
       });
       if (rm) return;
       document.addEventListener('click', e => {
-        const link = e.target.closest('a[href="about.html"], a[href="./about.html"]');
+        const link = e.target.closest('a[href="/about"], a[href="about"], a[href="about.html"], a[href="./about.html"]');
         if (!link || link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         const rect = link.getBoundingClientRect();
