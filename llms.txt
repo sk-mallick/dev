@@ -1,0 +1,38 @@
+# Code Master SK — Subham Kumar Mallick
+
+> Official developer hub, open-source tools, selected web projects, and portfolio of Subham Kumar Mallick (Code Master SK), a Software Developer, Frontend & Full-Stack Web Builder, and AI Automation Specialist based in Bhubaneswar, Odisha, India.
+
+## Site Overview
+
+- [Home — Developer Resources & Projects](https://sk-mallick.site/): Main hub featuring open-source developer tools, selected live client & educational web projects, social links, and contact shortcuts.
+- [About Subham Kumar Mallick](https://sk-mallick.site/about.html): Biography, services (Website Development, UI/UX Design, Web Applications, Digital Solutions), Education & Experience timeline (B.Tech CSE at Trident Academy of Technology, 2023–2027), and technical skills.
+- [Contact Code Master SK](https://sk-mallick.site/contact.html): Project inquiries, web development, student portals, AI workflow automation, open-source support, and location in Bhubaneswar, Odisha, India.
+- [Privacy Policy & Terms of Use](https://sk-mallick.site/legal.html): Privacy disclosures, Google AdSense advertising cookie policy, and Terms of Use for sk-mallick.site.
+
+## Featured Open-Source Resource
+
+- [Free OTP Gateway](https://github.com/sk-mallick/Free-OTP-Gateway): Self-hosted Android SMS & OTP REST API gateway for development and testing (Open Source, Android, REST API).
+
+## Selected Live Projects
+
+- [EnglishJibi Student Portal](https://sk-mallick-englishjibi.page.gd/): Interactive learning, practice, and student assessment platform.
+- [Spark Fitness](https://sparkfitness.in/): Professional fitness and gym website.
+- [RN Design & Construction](https://rndconstructions.in/): Construction services and architectural project showcase.
+- [Purvaansh Preschool](https://skcoder001.github.io/Purvaansh-Preschool): Educational website showcasing preschool programmes and admissions.
+- [Trident ACM Student Chapter](https://skcoder001.github.io/acm-draft): Student community, technical events, and hackathons website.
+- [Sunita Makeover Academy](https://sk-mallick.github.io/sunitamakeover/): Beauty academy and professional services website.
+- [Personal Developer Portfolio](https://sk-coder-001.netlify.app/): Technical skills, professional work, and live projects showcase.
+- [Code Master SK Studio](https://sk-mallick.github.io/codemaster-sk/): Official professional portfolio and digital development studio.
+
+## Connect & Profiles
+
+- GitHub: https://github.com/sk-mallick
+- LinkedIn: https://in.linkedin.com/in/subham-kumar-mallick
+- Instagram (Developer): https://www.instagram.com/codemaster_sk/
+- Email: subhammallick454@gmail.com
+- Location: Bhubaneswar, Odisha, India
+
+## Machine-Readable Resources
+
+- [XML Sitemap](https://sk-mallick.site/sitemap.xml)
+- [Robots Policy](https://sk-mallick.site/robots.txt)
