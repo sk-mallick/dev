@@ -126,6 +126,21 @@ body.page-leaving {
   opacity: 0;
 }
 
+/* Ultra-thin GPU-composited scroll reading progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: var(--text-gradient-yellow);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 60;
+  will-change: transform;
+}
+
 /* Circular grow transition (Index <-> About; stays behind fixed navbar) */
 .circle-wipe {
   position: fixed;
