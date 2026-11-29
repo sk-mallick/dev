@@ -1143,7 +1143,7 @@
             <circle cx="12" cy="12" r="3" />
           </svg>Unique Visitors</h2>
         <div class="hwc">
-          <img
+          <img id="hwcImg"
             src="https://www.hitwebcounter.com/counter/counter.php?page=21530091&amp;style=0007&amp;nbdigits=5&amp;type=ip"
             width="186" height="56" alt="Unique Visitors Counter" loading="eager" decoding="async"
             referrerpolicy="no-referrer" draggable="false"
@@ -1361,6 +1361,21 @@
         requestAnimationFrame(() => requestAnimationFrame(() => wipe.classList.add('grow')));
         setTimeout(() => { location.href = link.href; }, 300);
       });
+    })();
+    /* Mobile fallback for HitWebCounter (fixes phones blocking its text/html MIME header) */
+    (() => {
+      const img = $('hwcImg');
+      if (!img) return;
+      const raw = 'https://www.hitwebcounter.com/counter/counter.php?page=21530091&style=0007&nbdigits=5&type=ip';
+      const proxy = 'https://wsrv.nl/?url=' + encodeURIComponent(raw) + '&output=png&maxage=1m';
+      let tried = false;
+      const fallback = () => {
+        if (tried) { img.style.display = 'none'; return; }
+        tried = true;
+        img.src = proxy;
+      };
+      img.addEventListener('error', fallback);
+      if (img.complete && img.naturalWidth === 0) fallback();
     })();
   </script>
 </body>
