@@ -326,6 +326,60 @@
       animation: up .5s var(--e) .25s both
     }
 
+    .feat>*:not(.feat-bg) {
+      position: relative;
+      z-index: 1
+    }
+
+    .feat-bg {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 156px;
+      height: 156px;
+      color: var(--cream);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: .16;
+      transform: rotate(-10deg);
+      -webkit-mask-image: radial-gradient(circle at 72% 28%, #000 38%, transparent 82%);
+      mask-image: radial-gradient(circle at 72% 28%, #000 38%, transparent 82%);
+      pointer-events: none;
+      z-index: 0
+    }
+
+    .feat-bg.is-andy {
+      top: -28px;
+      right: -26px;
+      width: 152px;
+      height: 152px;
+      fill: var(--cream);
+      stroke: none;
+      opacity: .12;
+      transform: rotate(-14deg);
+      -webkit-mask-image: none;
+      mask-image: none
+    }
+
+    @media(max-width:420px) {
+      .feat-bg {
+        width: 124px;
+        height: 124px;
+        top: -14px;
+        right: -14px
+      }
+
+      .feat-bg.is-andy {
+        width: 118px;
+        height: 118px;
+        top: -22px;
+        right: -20px
+      }
+    }
+
     .fhead {
       display: flex;
       align-items: center;
@@ -1084,7 +1138,10 @@
           </svg>Resources</h2>
         <div id="resources" class="list"></div>
         <noscript>
-          <div class="list"><a href="https://github.com/sk-mallick/Free-OTP-Gateway" rel="noopener noreferrer">Free OTP
+          <div class="list"><a
+              href="https://sk-mallick.site/assets/images/DPDP_Act_Rules_Detailed_Guide_CODE_MASTER_SK.pdf"
+              rel="noopener noreferrer">DPDP Act &amp; Rules — Detailed Guide (PDF)</a><a
+              href="https://github.com/sk-mallick/Free-OTP-Gateway" rel="noopener noreferrer">Free OTP
               Gateway — View GitHub Repository</a>
             <p style="color:#6E685C;font-size:.8rem">Free software. SIM charges and carrier limits apply.</p>
           </div>
@@ -1194,12 +1251,22 @@
     };
     const RESOURCES = [
       {
+        title: "DPDP Act & Rules — Detailed Guide",
+        desc: "Comprehensive PDF guide covering India's Digital Personal Data Protection (DPDP) Act & Rules by Code Master SK.",
+        url: "https://sk-mallick.site/assets/images/DPDP_Act_Rules_Detailed_Guide_CODE_MASTER_SK.pdf",
+        icon: "file", category: ["PDF Guide", "DPDP Act", "Compliance"],
+        featured: false, order: 1, visible: true,
+        note: "",
+        button: "Open PDF Guide",
+        thumbnail: "", secondary: null
+      },
+      {
         title: "Free OTP Gateway",
-        desc: "Turn your Android phone into a self-hosted SMS & OTP API gateway for development and testing.",
+        desc: "Self-hosted Android SMS & OTP API gateway for development and testing.",
         url: "https://github.com/sk-mallick/Free-OTP-Gateway",
-        icon: "github", category: ["Open Source", "Android", "REST API"],
-        featured: true, order: 1, visible: true,
-        note: "Free software. SIM charges and carrier limits apply.",
+        icon: "github", category: [],
+        featured: true, order: 2, visible: true,
+        note: "",
         button: "View GitHub Repository",
         thumbnail: "", secondary: null    // secondary example: {label:"Watch Reel",url:"https://..."}
       }
@@ -1265,11 +1332,16 @@
     const P = CONFIG.profile;
     $('handle').href = P.handleUrl;
 
+    const FEAT_MARKS = [
+      '<svg class="feat-bg" viewBox="0 0 120 120" aria-hidden="true"><rect x="26" y="18" width="52" height="84" rx="12"/><line x1="44" y1="28" x2="60" y2="28"/><line x1="47" y1="92" x2="57" y2="92"/><rect x="36" y="42" width="32" height="22" rx="6"/><circle cx="44" cy="53" r="2.2" fill="currentColor" stroke="none"/><circle cx="52" cy="53" r="2.2" fill="currentColor" stroke="none"/><circle cx="60" cy="53" r="2.2" fill="currentColor" stroke="none"/><path d="M86 42a22 22 0 0 1 0 36"/><path d="M94 33a34 34 0 0 1 0 54"/></svg>',
+      '<svg class="feat-bg is-andy" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02 1.9973-3.4592a.416.416 0 0 0-.1521-.5676.416.416 0 0 0-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 0 0-.5677-.1521.4157.4157 0 0 0-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>'
+    ];
     const res = RESOURCES.filter(r => r.visible !== false).sort((a, b) => (a.order || 99) - (b.order || 99));
     $('resources').innerHTML = res.map(r => {
       const cats = (r.category || []).map(c => `<span>${esc(c)}</span>`).join('');
       const sec = r.secondary ? `<div class="row"><a class="cta" href="${esc(r.secondary.url)}"${ext(r.secondary.url)}><span>${esc(r.secondary.label)}</span></a></div>` : '';
       if (r.featured) return `<article class="feat">
+    ${FEAT_MARKS[Math.floor(Math.random() * FEAT_MARKS.length)]}
     <div class="fhead"><span class="flabel">Featured Project</span></div>
     <h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p>
     ${cats ? `<div class="tags">${cats}</div>` : ''}
