@@ -48,10 +48,35 @@
   --radius-md: 14px;
   --radius-lg: 20px;
 
-  /* Transitions */
+  /* Unified Motion System */
+  --ease-app: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-press: 120ms;
   --t-fast: 180ms ease;
-  --t-base: 240ms ease;
-  --t-slow: 420ms ease-in-out;
+  --t-icon: 200ms var(--ease-app);
+  --t-base: 240ms var(--ease-app);
+  --t-expand: 280ms var(--ease-app);
+  --t-reveal: 300ms var(--ease-app);
+  --t-skill: 680ms var(--ease-app);
+  --t-slow: 320ms var(--ease-app);
+}
+
+/* Native Cross-Document View Transitions (progressive enhancement) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-out 200ms var(--ease-app) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 240ms var(--ease-app) both;
+}
+@keyframes vt-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ---------- Reset & Base ---------- */
@@ -75,7 +100,9 @@ body {
   min-height: 100dvh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  transition: opacity 200ms var(--ease-app);
 }
+body.page-leaving { opacity: 0; }
 
 a {
   color: inherit;
@@ -311,17 +338,41 @@ button {
 .info_more-btn:hover { background: var(--bg-gradient-yellow-1); }
 .info_more-btn:hover::before { background: var(--bg-gradient-yellow-2); }
 .info_more-btn span { display: none; }
-.info_more-btn svg { transition: transform var(--t-fast); }
+.info_more-btn svg { transition: transform var(--t-icon); }
 .sidebar.active .info_more-btn svg { transform: rotate(180deg); }
 
+/* Smooth Grid-based vCard expansion (zero clipping, natural height) */
 .sidebar-info_more {
-  display: none;
-  padding-top: 2px;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--t-expand), opacity 220ms var(--ease-app);
+}
+.sidebar-info_more-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 .sidebar.active .sidebar-info_more {
-  display: block;
-  animation: fadeIn 220ms ease;
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
+
+.hub-back {
+  margin-top: var(--sp-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--white-2);
+  color: var(--onyx);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: opacity var(--t-fast), transform var(--t-press) var(--ease-app);
+}
+.hub-back:active { transform: scale(0.98); }
 
 .contacts-list {
   display: grid;
@@ -398,21 +449,34 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
 }
 
 .navbar-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 10px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 10px;
   color: var(--light-gray);
   font-size: 13.5px;
   font-weight: 500;
-  transition: color var(--t-fast);
+  transition: color var(--t-fast), background var(--t-fast), transform var(--t-press) var(--ease-app);
 }
-.navbar-link:hover { color: var(--white-1); }
+.navbar-link:active { transform: scale(0.96); }
 .navbar-link.active,
 .navbar-link[aria-current="page"] {
   color: var(--orange-yellow-crayola);
   font-weight: 600;
+}
+.navbar-link.active::after,
+.navbar-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--text-gradient-yellow);
 }
 
 /* ---------- Page Sections / Tab Panels ---------- */
@@ -788,6 +852,41 @@ a.contact-link:hover { color: var(--orange-yellow-crayola); }
   background: var(--text-gradient-yellow);
   height: 100%;
   border-radius: inherit;
+  transform-origin: left center;
+  transition: transform var(--t-skill);
+}
+.js .skills-list:not(.is-visible) .skill-progress-fill {
+  transform: scaleX(0);
+}
+.js .skills-list.is-visible .skill-progress-fill {
+  transform: scaleX(1);
+}
+
+/* Progressive scroll reveals (content stays 100% visible without JS) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--t-reveal), transform var(--t-reveal);
+  transition-delay: calc(var(--stagger, 0) * 45ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Touch press micro-interactions */
+.info_more-btn:active,
+.social-link:active,
+.form-btn:active:not(:disabled),
+.pill-tabs a:active,
+.map-activate-btn:active {
+  transform: scale(0.97);
+}
+
+/* Desktop-only hover feedback (never sticks on touch screens) */
+@media (hover: hover) and (pointer: fine) {
+  .navbar-link:hover { color: var(--white-1); }
+  .hub-back:hover { opacity: 0.9; }
 }
 
 /* ---------- Portfolio Project Cards (Reference Visuals) ---------- */
@@ -1049,8 +1148,14 @@ textarea.form-input {
   font-size: 13.5px;
   font-weight: 500;
   text-decoration: none;
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast), transform var(--t-press) var(--ease-app);
 }
-.pill-tabs a:hover { border-color: var(--orange-yellow-crayola); }
+.pill-tabs a:hover,
+.pill-tabs a.active {
+  border-color: var(--orange-yellow-crayola);
+  background: var(--orange-yellow-crayola);
+  color: #FFFFFF;
+}
 
 .legal-section {
   padding-top: var(--sp-5);
@@ -1133,13 +1238,13 @@ textarea.form-input {
 }
 
 .card-footer {
-  margin-top: var(--sp-5);
-  padding-top: var(--sp-4);
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-3);
   border-top: 1px solid var(--jet);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   flex-wrap: wrap;
   font-size: 13px;
   color: var(--light-gray-70);
@@ -1244,7 +1349,10 @@ textarea.form-input {
   .info-content .title { margin-inline: auto; }
   .info_more-btn { display: none; }
 
-  .sidebar-info_more { display: block; }
+  .sidebar-info_more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
   .contacts-list { grid-template-columns: 1fr; }
   .social-list { justify-content: center; }
 
@@ -1327,4 +1435,6 @@ textarea.form-input {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .js .skills-list .skill-progress-fill { transform: scaleX(1) !important; }
 }

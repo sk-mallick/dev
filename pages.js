@@ -10,6 +10,80 @@ document.querySelectorAll('[data-year]').forEach(el => {
   el.textContent = new Date().getFullYear();
 });
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 0. Progressive Cross-Page Fade Fallback (when native View Transitions aren't supported) */
+const supportsCrossDocVT = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('view-transition-name: root');
+window.addEventListener('pageshow', () => {
+  document.body.classList.remove('page-leaving');
+});
+
+if (!prefersReducedMotion && !supportsCrossDocVT) {
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    let url;
+    try { url = new URL(link.href, location.href); } catch (_) { return; }
+    if (url.origin !== location.origin || url.pathname === location.pathname) return;
+    e.preventDefault();
+    document.body.classList.add('page-leaving');
+    setTimeout(() => { location.href = link.href; }, 160);
+  });
+}
+
+/* 0b. One-time Scroll Reveals ([data-reveal]) & Skill Bar Animation (.skills-list) */
+const revealEls = [...document.querySelectorAll('[data-reveal]')];
+const skillLists = [...document.querySelectorAll('.skills-list')];
+
+if (revealEls.length || skillLists.length) {
+  const groupIndex = new Map();
+  revealEls.forEach(el => {
+    const parent = el.parentElement;
+    const idx = groupIndex.get(parent) || 0;
+    el.style.setProperty('--stagger', idx);
+    groupIndex.set(parent, idx + 1);
+  });
+
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const revealIO = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    revealEls.forEach(el => revealIO.observe(el));
+    skillLists.forEach(el => revealIO.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+    skillLists.forEach(el => el.classList.add('is-visible'));
+  }
+}
+
+/* 0c. Legal Page Active Section Pill Sync */
+const legalPills = [...document.querySelectorAll('.pill-tabs a[href^="#"]')];
+if (legalPills.length && 'IntersectionObserver' in window) {
+  const setActivePill = id => {
+    legalPills.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+  };
+  const legalSections = legalPills
+    .map(a => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+  const legalIO = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) setActivePill(entry.target.id);
+    });
+  }, { rootMargin: '-20% 0px -65% 0px' });
+  legalSections.forEach(sec => legalIO.observe(sec));
+  if (location.hash) setActivePill(location.hash.slice(1));
+  else if (legalSections[0]) setActivePill(legalSections[0].id);
+}
+
 /* 1. Mobile/Tablet Sidebar Toggle */
 const sidebar = document.querySelector('[data-sidebar]');
 const sidebarBtn = document.querySelector('[data-sidebar-btn]');
