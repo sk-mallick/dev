@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>DPDP Act 2023 &amp; DPDP Rules 2025: Website Compliance Guide | Code Master SK</title>
+  <meta name="description"
+    content="Comprehensive 19-chapter guide to India's Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025 for website owners, developers, and startups by Subham Kumar Mallick.">
+  <meta name="author" content="Subham Kumar Mallick">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#FFFDF7">
+  <meta name="google-adsense-account" content="ca-pub-5032052530918375">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5032052530918375"
+    crossorigin="anonymous"></script>
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <link rel="canonical" href="https://sk-mallick.site/dpdp-compliance-guide">
+  <meta property="og:site_name" content="Code Master SK">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://sk-mallick.site/dpdp-compliance-guide">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DPDP Act 2023 &amp; DPDP Rules 2025: Website Compliance Guide">
+  <meta property="og:description"
+    content="Detailed guide for website and app owners in India covering Rule 3 notices, valid consent, Consent Managers, breach reporting, penalties, and an 8-point developer checklist.">
+  <meta property="og:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DPDP Act 2023 &amp; DPDP Rules 2025: Website Compliance Guide">
+  <meta name="twitter:description"
+    content="19-chapter compliance reference and 8-point developer checklist for India's DPDP Act 2023 and DPDP Rules 2025.">
+  <meta name="twitter:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025: Detailed Guide for Website and App Owners in India","url":"https://sk-mallick.site/dpdp-compliance-guide","datePublished":"2026-11-28","dateModified":"2026-12-04","inLanguage":"en-IN","author":{"@type":"Person","name":"Subham Kumar Mallick","url":"https://sk-mallick.site/about"},"publisher":{"@type":"Person","name":"Code Master SK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sk-mallick.site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sk-mallick.site/guides"},{"@type":"ListItem","position":3,"name":"DPDP Compliance Guide","item":"https://sk-mallick.site/dpdp-compliance-guide"}]}]}
+</script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var _co = JSON.parse(sessionStorage.getItem("sk-circle-origin") || "null");
+      if (_co && Date.now() - _co.t < 3000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var _r = Math.ceil(Math.hypot(Math.max(_co.x, innerWidth - _co.x), Math.max(_co.y, innerHeight - _co.y)));
+        document.documentElement.style.setProperty("--cx", _co.x + "px");
+        document.documentElement.style.setProperty("--cy", _co.y + "px");
+        document.documentElement.style.setProperty("--cr", _r + "px");
+        document.documentElement.classList.add("circle-enter");
+      }
+      sessionStorage.removeItem("sk-circle-origin");
+    } catch (_) { }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-card">Skip to main content</a>
+
+  <main class="vcard-main">
+    <aside class="sidebar" data-sidebar aria-label="Profile information">
+      <div class="sidebar-info">
+        <figure class="avatar-box">
+          <img src="assets/images/profile.webp" alt="Subham Kumar Mallick" width="136" height="136" fetchpriority="high"
+            decoding="async" onerror="this.parentNode.innerHTML='<span aria-label=&quot;SK monogram&quot;>SK</span>'">
+        </figure>
+        <div class="info-content">
+          <h2 class="name">Subham Ku. Mallick</h2>
+          <p class="title">Software Developer</p>
+        </div>
+        <button class="info_more-btn" type="button" data-sidebar-btn aria-expanded="false" aria-controls="sidebarMore">
+          <span>Show Contacts</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-info_more" id="sidebarMore">
+        <div class="sidebar-info_more-inner">
+          <div class="separator"></div>
+          <ul class="contacts-list">
+            <li class="contact-item">
+              <div class="icon-box" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg></div>
+              <div class="contact-info">
+                <p class="contact-title">Email</p><a href="mailto:subhammallick454@gmail.com"
+                  class="contact-link">subhammallick454@gmail.com</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg></div>
+              <div class="contact-info">
+                <p class="contact-title">Phone</p><a href="tel:+918114963709" class="contact-link">+91 81149 63709</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg></div>
+              <div class="contact-info">
+                <p class="contact-title">Location</p>
+                <address>Bhubaneswar, Odisha, India</address>
+              </div>
+            </li>
+          </ul>
+          <div class="separator"></div>
+          <ul class="social-list">
+            <li><a class="social-link" href="https://github.com/sk-mallick" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub"><svg class="ic ic-fill" viewBox="0 0 24 24">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                </svg></a></li>
+            <li><a class="social-link" href="https://in.linkedin.com/in/subham-kumar-mallick" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ic" viewBox="0 0 24 24">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg></a></li>
+            <li><a class="social-link" href="https://www.instagram.com/codemaster_sk/" target="_blank"
+                rel="noopener noreferrer" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M17.5 6.5h.01" />
+                </svg></a></li>
+            <li><a class="social-link" href="https://wa.me/918114963709" target="_blank" rel="noopener noreferrer"
+                aria-label="WhatsApp"><svg class="ic ic-fill" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg></a></li>
+          </ul>
+          <a class="hub-back" href="/">← Back to Main Hub</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content" id="main-card">
+      <nav class="navbar" aria-label="Main navigation">
+        <ul class="navbar-list">
+          <li><a class="navbar-link" href="/">Home</a></li>
+          <li><a class="navbar-link" href="/about">About</a></li>
+          <li><a class="navbar-link active" href="/guides" aria-current="page">Guides</a></li>
+          <li><a class="navbar-link" href="/contact">Contact</a></li>
+          <li><a class="navbar-link" href="/legal">Privacy &amp; Terms</a></li>
+        </ul>
+      </nav>
+
+      <article class="main-card active prose" data-page="dpdp">
+        <header>
+          <h1 class="h2 article-title">DPDP Act 2023 &amp; DPDP Rules 2025 Guide</h1>
+        </header>
+
+        <div class="article-meta">
+          <span class="guide-tag">India Compliance Reference</span>
+          <span>Prepared by Subham Kumar Mallick (Code Master SK) · Version 1.0</span>
+          <a href="/assets/images/DPDP_Act_Rules_Detailed_Guide_CODE_MASTER_SK.pdf" target="_blank"
+            rel="noopener noreferrer">Download PDF Edition (10 pages) ↗</a>
+        </div>
+
+        <div class="callout">
+          <p><strong>Disclaimer &amp; Verification Tags:</strong> Educational reference for website owners, developers, and small businesses in India — <strong>not legal advice</strong>. Always verify against the official Gazette text and consult a qualified lawyer. Tags: <strong>[V]</strong> = confirmed across multiple independent sources during preparation; <strong>[C]</strong> = summarised from statute text for verification against the Gazette.</p>
+        </div>
+
+        <div class="toc-box">
+          <strong>Contents (19 Sections)</strong>
+          <ol class="toc-list">
+            <li><a href="#s1">Overview &amp; legal status</a></li>
+            <li><a href="#s2">Key terms</a></li>
+            <li><a href="#s3">Who &amp; what the law covers</a></li>
+            <li><a href="#s4">Lawful grounds: consent &amp; legitimate uses</a></li>
+            <li><a href="#s5">Notice requirements</a></li>
+            <li><a href="#s6">Valid consent &amp; Consent Managers</a></li>
+            <li><a href="#s7">General obligations of a Data Fiduciary</a></li>
+            <li><a href="#s8">Children &amp; persons with disability</a></li>
+            <li><a href="#s9">Significant Data Fiduciaries (SDFs)</a></li>
+            <li><a href="#s10">Rights &amp; duties of Data Principals</a></li>
+            <li><a href="#s11">Security safeguards &amp; breach notification</a></li>
+            <li><a href="#s12">Retention &amp; erasure</a></li>
+            <li><a href="#s13">Cross-border transfer &amp; exemptions</a></li>
+            <li><a href="#s14">Enforcement, appeals &amp; penalties</a></li>
+            <li><a href="#s15">Implementation timeline</a></li>
+            <li><a href="#s16">Website owner checklist (8 checkpoints)</a></li>
+            <li><a href="#s17">Related laws outside DPDP</a></li>
+            <li><a href="#s18">Common developer mistakes</a></li>
+            <li><a href="#s19">Open points &amp; sources</a></li>
+          </ol>
+        </div>
+
+        <section class="legal-section" id="s1">
+          <h2 class="h3">1. Overview and legal status</h2>
+          <p>The <strong>Digital Personal Data Protection Act, 2023</strong> (Act No. 22 of 2023) is India’s first dedicated law on digital personal data. It received Presidential assent on 11 August 2023 and has 44 sections and one Schedule. [C] The <strong>Digital Personal Data Protection Rules, 2025</strong> were notified by MeitY in November 2025 (gazette dated 13 November 2025; some sources show 14 November) and supply the operational detail: notices, security, breach reporting, retention, children, rights, the Board, and appeals. [V]</p>
+          <p>The Act uses civil, monetary penalties. It does not create prison terms for data-fiduciary lapses. [V] Penalties are imposed by the <strong>Data Protection Board of India</strong> after an inquiry.</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Core statute</strong></td><td>Digital Personal Data Protection Act, 2023 (Act No. 22 of 2023)</td></tr>
+                <tr><td><strong>Delegated rules</strong></td><td>Digital Personal Data Protection Rules, 2025 (~23 rules and 7 schedules) [C]</td></tr>
+                <tr><td><strong>Regulator</strong></td><td>Data Protection Board of India (digital office) [V]</td></tr>
+                <tr><td><strong>Appeals</strong></td><td>Telecom Disputes Settlement and Appellate Tribunal (TDSAT) [C]</td></tr>
+                <tr><td><strong>Main obligations enforceable</strong></td><td>~18 months after notification: mid-May 2027 (sources say 13 or 14 May 2027) [V]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="legal-section" id="s2">
+          <h2 class="h3">2. Key terms</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Term</th><th>Meaning in plain language</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Personal data</strong></td><td>Any data about an individual who can be identified from it.</td></tr>
+                <tr><td><strong>Digital personal data</strong></td><td>Personal data collected in digital form, or collected non-digitally and then digitised.</td></tr>
+                <tr><td><strong>Data Principal</strong></td><td>The individual the data is about. For a child (under 18) this includes the parent or lawful guardian; for a person with disability, the lawful guardian.</td></tr>
+                <tr><td><strong>Data Fiduciary</strong></td><td>The person or business that decides why and how personal data is processed. Most website owners are Data Fiduciaries.</td></tr>
+                <tr><td><strong>Data Processor</strong></td><td>Anyone who processes data on behalf of a Data Fiduciary (hosting, email tools, analytics, payment gateways).</td></tr>
+                <tr><td><strong>Consent Manager</strong></td><td>A Board-registered entity that lets a Data Principal give, manage, review, and withdraw consent through one platform.</td></tr>
+                <tr><td><strong>Significant Data Fiduciary (SDF)</strong></td><td>A fiduciary or class notified by the Government because of volume or sensitivity of data, risk to rights, security of India, and similar factors.</td></tr>
+                <tr><td><strong>Personal data breach</strong></td><td>Unauthorised processing, or accidental disclosure, sharing, alteration, loss, or destruction of data that compromises confidentiality, integrity, or availability.</td></tr>
+                <tr><td><strong>Board</strong></td><td>Data Protection Board of India.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="legal-section" id="s3">
+          <h2 class="h3">3. Who and what the law covers</h2>
+          <ul>
+            <li>Applies to processing of digital personal data inside India. [V]</li>
+            <li>Also applies outside India when the processing relates to offering goods or services to people in India. [V]</li>
+            <li>Does not apply to personal data processed by an individual for personal or domestic purposes, or to data made publicly available by the Data Principal or under a legal obligation. [C]</li>
+            <li><strong>Size does not exempt you.</strong> A small shop with a contact form is a Data Fiduciary. Some exemptions for startups and small entities can be notified by the Government (section 17(3)), but none should be assumed. [C]</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="s4">
+          <h2 class="h3">4. Lawful grounds: consent and legitimate uses</h2>
+          <p>Personal data may be processed only for a lawful purpose, and only with the Data Principal’s consent or for a listed “legitimate use”. [V]</p>
+          <p>Legitimate uses (section 7) include: data the person voluntarily gave for a stated purpose and has not objected to; State subsidies and benefits; legal obligations and court orders; responding to medical emergencies, epidemics, and disasters; and employment-related purposes. [C] For most websites (sign-ups, newsletters, marketing, analytics that identify users), the safe ground is <strong>clear consent</strong>.</p>
+        </section>
+
+        <section class="legal-section" id="s5">
+          <h2 class="h3">5. Notice requirements</h2>
+          <p>Before or when asking for consent, the Data Fiduciary must give a notice (section 5; Rule 3). [V] The notice must be:</p>
+          <ul>
+            <li>In clear, plain language, standing on its own (not buried inside long unrelated terms). [V]</li>
+            <li>Itemised: which personal data is collected and the specific purpose, with the goods, services, or uses it enables. [V]</li>
+            <li>Accompanied by a way to withdraw consent, to exercise rights, and to complain to the Board. [V]</li>
+            <li>Available in English or any language listed in the Eighth Schedule to the Constitution. [C]</li>
+          </ul>
+          <p><strong>Website implementation tip:</strong> Show a short layered notice right at every collection point (contact form, checkout, app sign-up) and link to your full privacy policy.</p>
+        </section>
+
+        <section class="legal-section" id="s6">
+          <h2 class="h3">6. Valid consent and Consent Managers</h2>
+          <p>Consent under section 6 must be free, specific, informed, unconditional, and unambiguous, given by a clear affirmative action, and limited to the stated purpose and the data necessary for it. [V]</p>
+          <ul>
+            <li><strong>Pre-ticked boxes and silence are not consent.</strong> An unchecked box the user actively ticks themselves is the safe UI pattern.</li>
+            <li><strong>Withdrawal must be as easy as giving consent.</strong> If sign-up takes one click, withdrawal cannot force emails or phone calls. [V]</li>
+            <li>The Data Fiduciary must tell the person about consequences of withdrawal, and stop processing (and have processors stop) within a reasonable time unless law requires retention. [C]</li>
+            <li>A Data Principal may use a <strong>Consent Manager</strong>. Rule 4 sets registration conditions (Indian company, financial and technical capacity, conflict-of-interest safeguards) and requires consent records to be kept for seven years. [V] Consent Manager rules begin ~12 months after notification (November 2026). [V]</li>
+            <li>For consent given before the Act came into force: send a fresh notice as soon as practicable and continue processing until consent is withdrawn. [C]</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="s7">
+          <h2 class="h3">7. General obligations of a Data Fiduciary</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Obligation (Section 8)</th><th>What it means for a website</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Responsibility</strong></td><td>You remain responsible even if a vendor (processor) handles the data. Maintain written contracts with processors.</td></tr>
+                <tr><td><strong>Accuracy</strong></td><td>Keep data complete, accurate, and consistent if used to make decisions about a person or shared with another fiduciary.</td></tr>
+                <tr><td><strong>Security safeguards</strong></td><td>Take reasonable technical and organisational measures to prevent breaches (see Section 11).</td></tr>
+                <tr><td><strong>Breach intimation</strong></td><td>Notify the Board and each affected person promptly (see Section 11).</td></tr>
+                <tr><td><strong>Erasure</strong></td><td>Erase data when consent is withdrawn or the purpose is no longer served, unless law requires retention.</td></tr>
+                <tr><td><strong>Contact point</strong></td><td>Publish business contact details of a person who can answer questions about processing (DPO for SDFs). Rule 9. [V]</td></tr>
+                <tr><td><strong>Grievance mechanism</strong></td><td>Provide an accessible grievance redressal system. Rule 14: resolve within a maximum of 90 days. [V]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="legal-section" id="s8">
+          <h2 class="h3">8. Children and persons with disability</h2>
+          <ul>
+            <li>A child is anyone under 18. Before processing a child’s data you need <strong>verifiable consent</strong> of a parent or lawful guardian (section 9; Rules 10 and 11). [V]</li>
+            <li>You must not process data in a way likely to harm a child’s well-being, and must not run tracking, behavioural monitoring, or targeted advertising directed at children. [V]</li>
+            <li>Rule 12 and a Schedule list exempt classes and purposes (e.g., certain healthcare, education, and child-safety uses) — never assume exemption without checking. [C]</li>
+            <li>Breaching children’s-data duties carries a penalty of up to <strong>₹200 crore</strong>. [V]</li>
+            <li><strong>Practical developer pattern:</strong> Ask age or date of birth during sign-up; if under 18, require verifiable parental/guardian confirmation (such as a verified adult identity token or adult-account OTP) before creating the profile.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="s9">
+          <h2 class="h3">9. Significant Data Fiduciaries (SDFs)</h2>
+          <p>The Government may notify an SDF based on volume and sensitivity of data, risk to Data Principals, electoral democracy, security of India, and public order. [C] SDFs must appoint a Data Protection Officer based in India, appoint an independent data auditor, and carry out periodic Data Protection Impact Assessments (Rule 13: at least annually, with audit reports sent to the Board). [C] Rule 13 also addresses algorithmic due diligence and localisation rules on specified datasets. [C] Most small business or portfolio sites are not SDFs.</p>
+        </section>
+
+        <section class="legal-section" id="s10">
+          <h2 class="h3">10. Rights and duties of Data Principals</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Right</th><th>Section</th><th>What a user can request</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Information / access</strong></td><td>11</td><td>Summary of personal data processed, processing activities, and identities of other fiduciaries/processors with whom data was shared.</td></tr>
+                <tr><td><strong>Correction, completion, updating, erasure</strong></td><td>12</td><td>Fix inaccurate or incomplete data; delete data that is no longer needed.</td></tr>
+                <tr><td><strong>Grievance redressal</strong></td><td>13</td><td>Have a complaint resolved by the fiduciary or Consent Manager first before approaching the Board.</td></tr>
+                <tr><td><strong>Nomination</strong></td><td>14</td><td>Name another individual to exercise rights in the event of death or incapacity.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Rule 14 requires fiduciaries to publish on the website or app how a Data Principal can make a request, the identifier needed, and resolve grievances within <strong>90 days</strong>. [V] Under section 15, Data Principals also have duties: do not impersonate, do not file false or frivolous complaints, and furnish authentic information (breach carries up to ₹10,000 penalty). [C]</p>
+        </section>
+
+        <section class="legal-section" id="s11">
+          <h2 class="h3">11. Security safeguards and breach notification</h2>
+          <p>Reasonable security safeguards (section 8(5); Rule 6) establish baseline technical minimums [V]:</p>
+          <ul>
+            <li>Encryption, obfuscation, masking, or virtual tokens for personal data.</li>
+            <li>Least-privilege access controls and strong authentication over systems and databases.</li>
+            <li>Visibility through logs, monitoring, and reviews to detect unauthorised access.</li>
+            <li>Backups and business-continuity measures to keep services recoverable after an incident.</li>
+            <li>Written processor contracts enforcing equivalent safeguards.</li>
+            <li>Log and related personal-data retention for at least <strong>one year</strong> to support breach detection and investigation.</li>
+          </ul>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>To whom</th><th>When</th><th>Required details (Rule 7)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Each affected Data Principal</strong></td><td>Without delay</td><td>What happened, nature, extent, timing and location; likely consequences; mitigation steps taken; user safety measures; contact point.</td></tr>
+                <tr><td><strong>Data Protection Board</strong></td><td>First notice without delay; detailed report within <strong>72 hours</strong> of awareness</td><td>Events and circumstances, causes, mitigation, findings on origin, remedial actions, and confirmation of notifications sent to affected people.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Failing to notify attracts up to <strong>₹200 crore</strong>; failing to keep reasonable safeguards attracts up to <strong>₹250 crore</strong> (the highest ceiling in the Act). [V] Keep a concise one-page incident playbook with a named owner for the 72-hour clock.</p>
+        </section>
+
+        <section class="legal-section" id="s12">
+          <h2 class="h3">12. Retention and erasure</h2>
+          <ul>
+            <li>Erase personal data when consent is withdrawn or the specified purpose is no longer served, unless another law mandates retention. [V]</li>
+            <li>Third Schedule large entities (e-commerce ≥ 2 crore registered users, online gaming ≥ 50 lakh, social media ≥ 2 crore) must erase data after three years of user inactivity following at least 48 hours’ prior notice. [V]</li>
+            <li>Under Rule 8(3), keep personal data, traffic data, and processing logs for at least <strong>one year</strong> (for Seventh Schedule purposes) before erasure, unless longer retention is legally required. [V]</li>
+            <li>Document retention durations in your privacy policy and automate scheduled deletion jobs instead of relying on manual clean-ups.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="s13">
+          <h2 class="h3">13. Cross-border transfer and exemptions</h2>
+          <ul>
+            <li>Transfer of personal data outside India is generally permitted unless the Central Government restricts specific countries by notification (section 16; Rule 15). [C]</li>
+            <li>Section 17 exempts specific processing such as legal rights enforcement, certain State and security functions, statistical/research uses meeting Rule 16 standards, and notified categories. [C]</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="s14">
+          <h2 class="h3">14. Enforcement, appeals and penalties</h2>
+          <p>The Data Protection Board examines complaints and breach reports, can direct urgent remedial measures, and imposes monetary penalties after an inquiry and hearing. Appeals lie to <strong>TDSAT</strong> within 60 days. [C] Maximum penalties listed in the Schedule [V]:</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Violation / Breach</th><th>Maximum Penalty</th></tr></thead>
+              <tbody>
+                <tr><td>Failure to maintain reasonable security safeguards</td><td><strong>₹250 crore</strong></td></tr>
+                <tr><td>Failure to notify Board &amp; affected users of a breach</td><td><strong>₹200 crore</strong></td></tr>
+                <tr><td>Breach of children’s data obligations</td><td><strong>₹200 crore</strong></td></tr>
+                <tr><td>Breach of Significant Data Fiduciary duties</td><td><strong>₹150 crore</strong></td></tr>
+                <tr><td>Breach of a voluntary undertaking accepted by the Board</td><td>Up to underlying breach limit</td></tr>
+                <tr><td>Any other breach of the Act or Rules</td><td><strong>₹50 crore</strong></td></tr>
+                <tr><td>Breach of duties by a Data Principal</td><td><strong>₹10,000</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="legal-section" id="s15">
+          <h2 class="h3">15. Implementation timeline</h2>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Milestone</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>11 Aug 2023</td><td>DPDP Act receives Presidential assent</td><td>Done [C]</td></tr>
+                <tr><td>13/14 Nov 2025</td><td>DPDP Rules notified; Board provisions (Rules 1, 2, 17–21) active</td><td>Done [V]</td></tr>
+                <tr><td>13/14 Nov 2026</td><td>Rule 4 (Consent Managers) commences (12 months post-notification)</td><td>Active [V]</td></tr>
+                <tr><td>13/14 May 2027</td><td>Core obligations (notices, consent, security, breaches, children, rights, retention) commence (18 months)</td><td>Upcoming [V]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="legal-section" id="s16">
+          <h2 class="h3">16. Website owner checklist (the 8 checkpoints)</h2>
+          <p>Items 1, 2, 3, 7, and 8 are DPDP-driven; items 4, 5, and 6 represent good engineering practice and companion Indian laws:</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Checkpoint</th><th>Basis</th><th>Action Required</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Privacy policy &amp; notice</strong></td><td>DPDP s5, Rule 3 [V]</td><td>Disclose data collected, purpose, retention, third parties, withdrawal, rights, and Board complaint route in plain language at every form.</td></tr>
+                <tr><td>2</td><td><strong>Consent</strong></td><td>DPDP s6 [V]</td><td>Use unchecked checkboxes per distinct purpose; log user ID, policy version, and timestamp; enable one-click withdrawal.</td></tr>
+                <tr><td>3</td><td><strong>Grievance contact</strong></td><td>DPDP s8, s13, Rules 9 &amp; 14 [V]</td><td>Publish grievance contact details and resolve user complaints within 90 days maximum.</td></tr>
+                <tr><td>4</td><td><strong>Cookies &amp; trackers</strong></td><td>Applies where trackers process personal data [C]</td><td>Display Accept / Reject / Manage controls and block non-essential pixels until explicit choice.</td></tr>
+                <tr><td>5</td><td><strong>Terms &amp; conditions</strong></td><td>Contract law / IT rules [C]</td><td>Publish dated service scope, liability, and dispute terms in plain language.</td></tr>
+                <tr><td>6</td><td><strong>Refund &amp; shipping</strong></td><td>Consumer Protection Rules, 2020 [C]</td><td>Publish seller legal name, address, contact, and transparent return/refund policies for e-commerce sites.</td></tr>
+                <tr><td>7</td><td><strong>Children’s data</strong></td><td>DPDP s9, Rules 10–12 [V]</td><td>Implement age gating, verifiable parental consent under 18, and disable behavioural ads/tracking for minors.</td></tr>
+                <tr><td>8</td><td><strong>Security &amp; breach plan</strong></td><td>DPDP s8(5)–(6), Rules 6–7 [V]</td><td>Enforce HTTPS, encryption, RBAC/MFA, 1-year log retention, vendor DPAs, and a 72-hour breach response workflow.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Developer implementation checklist</h3>
+          <ul>
+            <li>Audit every form, API endpoint, and third-party script touching user data (contact forms, auth, payments, analytics, ad tags).</li>
+            <li>Store structured consent records: <code>user_id</code>, <code>purpose</code>, <code>notice_version</code>, <code>granted_at</code>, and <code>withdrawn_at</code>.</li>
+            <li>Provide user request workflows (access, correction, erasure, nomination, grievance) tracked against the 90-day SLA.</li>
+            <li>Enforce automated retention schedules and preserve audit/traffic logs for at least one year.</li>
+            <li>Encrypt data in transit and at rest, restrict admin access with MFA, and sign DPAs with processors.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="s17">
+          <h2 class="h3">17. Related laws outside DPDP</h2>
+          <ul>
+            <li><strong>Information Technology Act, 2000:</strong> DPDP omits section 43A and replaces it with DPDP penalties, while remaining IT Act cyber-offence provisions still apply. [C]</li>
+            <li><strong>CERT-In Directions (April 2022):</strong> Parallel 6-hour cyber-incident reporting and log retention rules for covered entities. [C]</li>
+            <li><strong>Consumer Protection (E-Commerce) Rules, 2020</strong> and sectoral rules (<strong>RBI, SEBI, IRDAI</strong>) may impose additional obligations. [C]</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="s18">
+          <h2 class="h3">18. Common mistakes to avoid</h2>
+          <ul>
+            <li>Using pre-ticked checkboxes or “by continuing to browse you consent” banners.</li>
+            <li>Bundling marketing consent inside mandatory service acceptance checkboxes.</li>
+            <li>Collecting extra profile fields “just in case” without a stated purpose.</li>
+            <li>Requiring users to email support manually just to unsubscribe or withdraw consent.</li>
+            <li>Firing third-party tracking scripts before consent is captured where required, or having no 72-hour breach plan.</li>
+            <li>Assuming cloud/SaaS vendor compliance removes your own Data Fiduciary responsibility.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="s19">
+          <h2 class="h3">19. Open points to verify &amp; sources</h2>
+          <p>Before relying on specific timelines or exemptions for a production system, verify the exact May 2027 Gazette commencement date, specific Rules 10–13 and 16 numbering, TDSAT filing procedures, and any new Data Protection Board advisories issued after November 2026.</p>
+          <p><strong>Primary sources consulted:</strong> MeitY DPDP Rules, 2025 Gazette &amp; PIB releases (Nov 2025); Digital Personal Data Protection Act, 2023; PRS Legislative Research; and published summaries by EY, KPMG, Deloitte, DSCI, Cyril Amarchand Mangaldas, Bar &amp; Bench, Legal500, and SCC Online.</p>
+        </section>
+
+        <div class="article-nav">
+          <a href="/guides">← All Guides</a>
+          <a href="/free-otp-gateway-guide">Next: Free OTP Gateway Architecture →</a>
+        </div>
+
+        <footer class="card-footer">
+          <span><b>Code Master SK</b> · Subham Kumar Mallick · © <span data-year>2026</span></span>
+          <nav class="footer-links" aria-label="Legal navigation">
+            <a href="/legal#privacy">Privacy Policy</a>
+            <a href="/legal#terms">Terms of Use</a>
+          </nav>
+        </footer>
+      </article>
+    </div>
+  </main>
+  <script src="pages.js"></script>
+</body>
+
+</html>

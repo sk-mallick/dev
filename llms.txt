@@ -1,11 +1,16 @@
 # Code Master SK — Subham Kumar Mallick
 
-> Official developer hub, open-source tools, selected web projects, and portfolio of Subham Kumar Mallick (Code Master SK), a Software Developer, Frontend & Full-Stack Web Builder, and AI Automation Specialist based in Bhubaneswar, Odisha, India.
+> Official developer hub, original technical guides, open-source tools, selected web projects, and portfolio of Subham Kumar Mallick (Code Master SK), a Software Developer, Frontend & Full-Stack Web Builder, and AI Automation Specialist based in Bhubaneswar, Odisha, India.
 
 ## Site Overview
 
-- [Home — Developer Resources & Projects](https://sk-mallick.site/): Main hub featuring open-source developer tools, selected live client & educational web projects, social links, and contact shortcuts.
+- [Home — Developer Resources & Projects](https://sk-mallick.site/): Main hub featuring technical guides, open-source developer tools, selected live client & educational web projects, social links, and contact shortcuts.
 - [About Subham Kumar Mallick](https://sk-mallick.site/about): Biography, services (Website Development, UI/UX Design, Web Applications, Digital Solutions), Education & Experience timeline (B.Tech CSE at Trident Academy of Technology, 2023–2027), and technical skills.
+- [Developer Guides & Case Studies](https://sk-mallick.site/guides): Index of original long-form technical articles, compliance checklists, and engineering architecture breakdowns.
+- [DPDP Act 2023 & DPDP Rules 2025: Website Compliance Guide](https://sk-mallick.site/dpdp-compliance-guide): 19-chapter Indian website & app compliance reference covering Rule 3 notices, valid consent, Consent Managers, children’s data, 72-hour breach reporting, penalty ceilings up to ₹250 crore, and an 8-point developer checklist.
+- [Free OTP Gateway: Self-Hosted Android SMS & OTP API Guide](https://sk-mallick.site/free-otp-gateway-guide): End-to-end architecture walkthrough, REST payload contract, HMAC OTP storage, rate limiting, and SIM carrier compliance guide.
+- [Production Web & Student Portal Engineering Case Studies](https://sk-mallick.site/web-engineering-case-studies): Deep-dives on EnglishJibi Student Portal, RN Design & Construction, Spark Fitness, Purvaansh Preschool, and Trident ACM Student Chapter.
+- [Zero-Framework Performance on GitHub Pages](https://sk-mallick.site/fast-static-web-guide): Practical guide on WebP portrait optimization, zero-CLS grid transitions, inline SVG logos, and accessible progressive enhancement.
 - [Contact Code Master SK](https://sk-mallick.site/contact): Project inquiries, web development, student portals, AI workflow automation, open-source support, and location in Bhubaneswar, Odisha, India.
 - [Privacy Policy & Terms of Use](https://sk-mallick.site/legal): Privacy disclosures, Google AdSense advertising cookie policy, and Terms of Use for sk-mallick.site.
 

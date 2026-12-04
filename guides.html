@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Developer Guides &amp; Technical Case Studies | Code Master SK</title>
+  <meta name="description"
+    content="In-depth original guides, India DPDP Act 2023 &amp; Rules 2025 compliance documentation, Free OTP Gateway REST API architecture, and web engineering case studies by Subham Kumar Mallick.">
+  <meta name="author" content="Subham Kumar Mallick">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#FFFDF7">
+  <meta name="google-adsense-account" content="ca-pub-5032052530918375">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5032052530918375"
+    crossorigin="anonymous"></script>
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <link rel="canonical" href="https://sk-mallick.site/guides">
+  <meta property="og:site_name" content="Code Master SK">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://sk-mallick.site/guides">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Developer Guides &amp; Technical Case Studies | Code Master SK">
+  <meta property="og:description"
+    content="Practical engineering guides, DPDP compliance checklists, self-hosted Android OTP gateway tutorials, and production project case studies by Code Master SK.">
+  <meta property="og:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Developer Guides &amp; Technical Case Studies | Code Master SK">
+  <meta name="twitter:description"
+    content="Practical engineering guides, DPDP compliance checklists, and production web engineering case studies by Subham Kumar Mallick.">
+  <meta name="twitter:image" content="https://sk-mallick.github.io/codemaster-sk/Profile.png">
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","url":"https://sk-mallick.site/guides","name":"Developer Guides & Technical Case Studies | Code Master SK","inLanguage":"en-IN","author":{"@type":"Person","name":"Subham Kumar Mallick","url":"https://sk-mallick.site/about"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sk-mallick.site/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sk-mallick.site/guides"}]}]}
+</script>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var _co = JSON.parse(sessionStorage.getItem("sk-circle-origin") || "null");
+      if (_co && Date.now() - _co.t < 3000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var _r = Math.ceil(Math.hypot(Math.max(_co.x, innerWidth - _co.x), Math.max(_co.y, innerHeight - _co.y)));
+        document.documentElement.style.setProperty("--cx", _co.x + "px");
+        document.documentElement.style.setProperty("--cy", _co.y + "px");
+        document.documentElement.style.setProperty("--cr", _r + "px");
+        document.documentElement.classList.add("circle-enter");
+      }
+      sessionStorage.removeItem("sk-circle-origin");
+    } catch (_) { }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-card">Skip to main content</a>
+
+  <main class="vcard-main">
+    <aside class="sidebar" data-sidebar aria-label="Profile information">
+      <div class="sidebar-info">
+        <figure class="avatar-box">
+          <img src="assets/images/profile.webp" alt="Subham Kumar Mallick" width="136" height="136" fetchpriority="high"
+            decoding="async" onerror="this.parentNode.innerHTML='<span aria-label=&quot;SK monogram&quot;>SK</span>'">
+        </figure>
+        <div class="info-content">
+          <h2 class="name">Subham Ku. Mallick</h2>
+          <p class="title">Software Developer</p>
+        </div>
+        <button class="info_more-btn" type="button" data-sidebar-btn aria-expanded="false" aria-controls="sidebarMore">
+          <span>Show Contacts</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-info_more" id="sidebarMore">
+        <div class="sidebar-info_more-inner">
+          <div class="separator"></div>
+          <ul class="contacts-list">
+            <li class="contact-item">
+              <div class="icon-box" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg></div>
+              <div class="contact-info">
+                <p class="contact-title">Email</p><a href="mailto:subhammallick454@gmail.com"
+                  class="contact-link">subhammallick454@gmail.com</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg></div>
+              <div class="contact-info">
+                <p class="contact-title">Phone</p><a href="tel:+918114963709" class="contact-link">+91 81149 63709</a>
+              </div>
+            </li>
+            <li class="contact-item">
+              <div class="icon-box" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg></div>
+              <div class="contact-info">
+                <p class="contact-title">Location</p>
+                <address>Bhubaneswar, Odisha, India</address>
+              </div>
+            </li>
+          </ul>
+          <div class="separator"></div>
+          <ul class="social-list">
+            <li><a class="social-link" href="https://github.com/sk-mallick" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub"><svg class="ic ic-fill" viewBox="0 0 24 24">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                </svg></a></li>
+            <li><a class="social-link" href="https://in.linkedin.com/in/subham-kumar-mallick" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ic" viewBox="0 0 24 24">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2z" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg></a></li>
+            <li><a class="social-link" href="https://www.instagram.com/codemaster_sk/" target="_blank"
+                rel="noopener noreferrer" aria-label="Instagram"><svg class="ic" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M17.5 6.5h.01" />
+                </svg></a></li>
+            <li><a class="social-link" href="https://wa.me/918114963709" target="_blank" rel="noopener noreferrer"
+                aria-label="WhatsApp"><svg class="ic ic-fill" viewBox="0 0 24 24">
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                </svg></a></li>
+          </ul>
+          <a class="hub-back" href="/">← Back to Main Hub</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content" id="main-card">
+      <nav class="navbar" aria-label="Main navigation">
+        <ul class="navbar-list">
+          <li><a class="navbar-link" href="/">Home</a></li>
+          <li><a class="navbar-link" href="/about">About</a></li>
+          <li><a class="navbar-link active" href="/guides" aria-current="page">Guides</a></li>
+          <li><a class="navbar-link" href="/contact">Contact</a></li>
+          <li><a class="navbar-link" href="/legal">Privacy &amp; Terms</a></li>
+        </ul>
+      </nav>
+
+      <article class="main-card active prose" data-page="guides">
+        <header>
+          <h1 class="h2 article-title">Guides &amp; Case Studies</h1>
+        </header>
+
+        <p>Welcome to the engineering documentation and technical writing library for <strong>Code Master SK</strong>. Every guide below is written from real production builds — covering Indian data protection compliance for web developers, self-hosted Android REST API gateways, and full-stack case studies built for schools, fitness brands, and engineering communities.</p>
+
+        <div class="guide-grid">
+          <article class="guide-card" data-reveal>
+            <div class="guide-meta">
+              <span class="guide-tag">Compliance Guide</span>
+              <span>19 Chapters · ~14 min read</span>
+            </div>
+            <h2><a href="/dpdp-compliance-guide">DPDP Act 2023 &amp; DPDP Rules 2025: Complete Website Compliance Guide</a></h2>
+            <p>Full 19-section reference for website owners, SaaS builders, and startups in India — covering Rule 3 notices, valid consent, Consent Managers, children’s data, 72-hour breach reporting, penalty ceilings up to ₹250 crore, and an 8-point developer checklist.</p>
+            <a class="guide-cta" href="/dpdp-compliance-guide">Read Full Guide →</a>
+          </article>
+
+          <article class="guide-card" data-reveal>
+            <div class="guide-meta">
+              <span class="guide-tag">Open Source Architecture</span>
+              <span>REST API · ~7 min read</span>
+            </div>
+            <h2><a href="/free-otp-gateway-guide">Free OTP Gateway: Self-Hosted Android SMS &amp; OTP API Architecture</a></h2>
+            <p>Technical walkthrough of turning an Android handset into a self-hosted HTTP SMS and OTP delivery node — covering endpoint design, bearer authentication, SIM carrier rate limits, exponential retries, and responsible compliance.</p>
+            <a class="guide-cta" href="/free-otp-gateway-guide">Read Architecture Guide →</a>
+          </article>
+
+          <article class="guide-card" data-reveal>
+            <div class="guide-meta">
+              <span class="guide-tag">Case Studies</span>
+              <span>5 Live Builds · ~7 min read</span>
+            </div>
+            <h2><a href="/web-engineering-case-studies">Production Web &amp; Student Portal Engineering Case Studies</a></h2>
+            <p>Behind-the-scenes architecture breakdowns of real client and campus deployments — EnglishJibi Student Portal, Spark Fitness, RN Design &amp; Construction, Purvaansh Preschool, and Trident ACM Student Chapter.</p>
+            <a class="guide-cta" href="/web-engineering-case-studies">Read Case Studies →</a>
+          </article>
+
+          <article class="guide-card" data-reveal>
+            <div class="guide-meta">
+              <span class="guide-tag">Web Performance</span>
+              <span>Frontend Engineering · ~6 min read</span>
+            </div>
+            <h2><a href="/fast-static-web-guide">Zero-Framework Performance: Shipping Fast Static Websites on GitHub Pages</a></h2>
+            <p>How we eliminated framework overhead on sk-mallick.site — compressing hero portraits to 5.6 KB WebP, structuring progressive enhancement, building accessible forms, and maintaining crisp Core Web Vitals.</p>
+            <a class="guide-cta" href="/fast-static-web-guide">Read Performance Guide →</a>
+          </article>
+        </div>
+
+        <section class="section-block" data-reveal>
+          <h2 class="h3">Editorial Standards &amp; Originality</h2>
+          <p>Every article published on <code>sk-mallick.site</code> reflects firsthand engineering work, documented legal statute cross-checks, or verified live client deployments led by <strong>Subham Kumar Mallick</strong> in Bhubaneswar, Odisha. Guides are reviewed periodically when rules change (such as MeitY Gazette notifications for India’s DPDP Rules) or when open-source tooling receives architectural updates.</p>
+          <p>Have a technical question, found an erratum, or want to collaborate on a web platform? Reach out directly via the <a href="/contact">Contact page</a>.</p>
+        </section>
+
+        <footer class="card-footer">
+          <span><b>Code Master SK</b> · Subham Kumar Mallick · © <span data-year>2026</span></span>
+          <nav class="footer-links" aria-label="Legal navigation">
+            <a href="/legal#privacy">Privacy Policy</a>
+            <a href="/legal#terms">Terms of Use</a>
+          </nav>
+        </footer>
+      </article>
+    </div>
+  </main>
+  <script src="pages.js"></script>
+</body>
+
+</html>

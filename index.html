@@ -846,10 +846,22 @@
       }
     }
 
+    @media(max-width:420px) {
+      .bottom-nav-list {
+        gap: 2px;
+        padding: 0 4px
+      }
+
+      .bottom-nav-link {
+        font-size: 12px;
+        padding: 0 7px
+      }
+    }
+
     @media(max-width:360px) {
       .bottom-nav-link {
-        font-size: 12.5px;
-        padding: 0 7px
+        font-size: 11.2px;
+        padding: 0 5px
       }
     }
 
@@ -1219,12 +1231,10 @@
           </svg>Resources</h2>
         <div id="resources" class="list"></div>
         <noscript>
-          <div class="list"><a
-              href="https://sk-mallick.site/assets/images/DPDP_Act_Rules_Detailed_Guide_CODE_MASTER_SK.pdf"
-              rel="noopener noreferrer">DPDP Act &amp; Rules — Detailed Guide (PDF)</a><a
-              href="https://github.com/sk-mallick/Free-OTP-Gateway" rel="noopener noreferrer">Free OTP
-              Gateway — View GitHub Repository</a>
-            <p style="color:#6E685C;font-size:.8rem">Free software. SIM charges and carrier limits apply.</p>
+          <div class="list"><a href="/dpdp-compliance-guide">DPDP Act &amp; Rules — Detailed Guide (19-Chapter HTML
+              Reference)</a><a href="/guides">Developer Guides &amp; Case Studies (OTP Gateway, Web Performance &amp;
+              Client Builds)</a><a href="https://github.com/sk-mallick/Free-OTP-Gateway" rel="noopener noreferrer">Free
+              OTP Gateway — View GitHub Repository</a>
           </div>
         </noscript>
       </section>
@@ -1295,6 +1305,7 @@
       <span>© <span id="year">2026</span> <b>Code Master SK</b></span>
       <nav class="fnav" aria-label="Footer navigation">
         <a href="/about">About</a>
+        <a href="/guides">Guides</a>
         <a href="/contact">Contact</a>
         <a href="/legal">Privacy &amp; Terms</a>
       </nav>
@@ -1305,6 +1316,7 @@
     <ul class="bottom-nav-list">
       <li><a class="bottom-nav-link active" href="#top" aria-current="page">Home</a></li>
       <li><a class="bottom-nav-link" href="/about">About</a></li>
+      <li><a class="bottom-nav-link" href="/guides">Guides</a></li>
       <li><a class="bottom-nav-link" href="/contact">Contact</a></li>
       <li><a class="bottom-nav-link" href="/legal">Privacy &amp; Terms</a></li>
     </ul>
@@ -1333,12 +1345,22 @@
     const RESOURCES = [
       {
         title: "DPDP Act & Rules — Detailed Guide",
-        desc: "Comprehensive PDF guide covering India's Digital Personal Data Protection (DPDP) Act & Rules by Code Master SK.",
-        url: "https://sk-mallick.site/assets/images/DPDP_Act_Rules_Detailed_Guide_CODE_MASTER_SK.pdf",
-        icon: "file", category: ["PDF Guide", "DPDP Act", "Compliance"],
+        desc: "19-chapter website compliance guide for India (DPDP Act 2023 & Rules 2025) plus PDF edition.",
+        url: "/dpdp-compliance-guide",
+        icon: "book", category: ["Compliance", "DPDP Act", "HTML + PDF"],
         featured: false, order: 1, visible: true,
         note: "",
-        button: "Open PDF Guide",
+        button: "Read Full Guide",
+        thumbnail: "", secondary: null
+      },
+      {
+        title: "Developer Guides & Case Studies",
+        desc: "Architecture guides for Free OTP Gateway, production web builds, and fast static SEO.",
+        url: "/guides",
+        icon: "code", category: ["Architecture", "Case Studies"],
+        featured: false, order: 2, visible: true,
+        note: "",
+        button: "Explore Guides",
         thumbnail: "", secondary: null
       },
       {
@@ -1346,7 +1368,7 @@
         desc: "Self-hosted Android SMS & OTP API gateway for development and testing.",
         url: "https://github.com/sk-mallick/Free-OTP-Gateway",
         icon: "github", category: [],
-        featured: true, order: 2, visible: true,
+        featured: true, order: 3, visible: true,
         note: "",
         button: "View GitHub Repository",
         thumbnail: "", secondary: null    // secondary example: {label:"Watch Reel",url:"https://..."}
@@ -1393,6 +1415,7 @@
       sparkles: L('<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/>'),
       mail: L('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
       ext: L('<path d="M7 7h10v10M7 17 17 7"/>'),
+      next: L('<path d="m9 18 6-6-6-6"/>'),
       copy: L('<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'),
       check: L('<path d="M20 6 9 17l-5-5"/>'),
       share: L('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>'),
@@ -1426,7 +1449,8 @@
     <button class="copy" type="button" data-copy="${esc(r.url)}" aria-label="Copy link to ${esc(r.title)}">${ICONS.copy}</button></div>
     ${sec}${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}</article>`;
       const lead = r.thumbnail ? `<img class="thumb" src="${esc(r.thumbnail)}" alt="" loading="lazy" width="42" height="42">` : `<span class="ico">${ICONS[r.icon] || ICONS.link}</span>`;
-      return `<a class="item rv" href="${esc(r.url)}"${ext(r.url)}>${lead}<span class="txt"><b>${esc(r.title)}</b><small title="${esc(r.desc)}">${esc(r.desc)}</small></span><span class="arr go">${ICONS.ext}</span></a>`;
+      const arr = /^https?:/.test(r.url) ? ICONS.ext : ICONS.next;
+      return `<a class="item rv" href="${esc(r.url)}"${ext(r.url)}>${lead}<span class="txt"><b>${esc(r.title)}</b><small title="${esc(r.desc)}">${esc(r.desc)}</small></span><span class="arr go">${arr}</span></a>`;
     }).join('');
 
     const proj = p => `<a class="item rv" href="${esc(p.url)}"${ext(p.url)}><span class="ico">${ICONS[p.icon] || ICONS.link}</span><span class="txt"><b>${esc(p.title)}</b><small title="${esc(p.desc)}">${esc(p.desc)}</small></span><span class="arr go">${ICONS.ext}</span></a>`;
