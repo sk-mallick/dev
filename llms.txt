@@ -14,9 +14,10 @@
 - [Contact Code Master SK](https://sk-mallick.site/contact): Project inquiries, web development, student portals, AI workflow automation, open-source support, and location in Bhubaneswar, Odisha, India.
 - [Privacy Policy & Terms of Use](https://sk-mallick.site/legal): Privacy disclosures, Google AdSense advertising cookie policy, and Terms of Use for sk-mallick.site.
 
-## Featured Open-Source Resource
+## Featured Open-Source & Android Apps
 
 - [Free OTP Gateway](https://github.com/sk-mallick/Free-OTP-Gateway): Self-hosted Android SMS & OTP REST API gateway for development and testing (Open Source, Android, REST API).
+- [BioPoint — Biology Learning Hub](https://sk-mallick.site/assets/Bio%20Point.apk): Android learning and practice app for Class 6–12, NEET, and Olympiad biology MCQs, pictorial questions, and notes.
 
 ## Selected Live Projects
 
