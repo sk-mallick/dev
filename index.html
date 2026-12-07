@@ -846,22 +846,10 @@
       }
     }
 
-    @media(max-width:420px) {
-      .bottom-nav-list {
-        gap: 2px;
-        padding: 0 4px
-      }
-
-      .bottom-nav-link {
-        font-size: 12px;
-        padding: 0 7px
-      }
-    }
-
     @media(max-width:360px) {
       .bottom-nav-link {
-        font-size: 11.2px;
-        padding: 0 5px
+        font-size: 12.5px;
+        padding: 0 7px
       }
     }
 
@@ -1225,7 +1213,20 @@
         <p class="bio" id="bio">Building real-world digital solutions and open-source tools.</p>
       </section>
 
-      <section aria-labelledby="rh">
+      <section aria-labelledby="fh" id="featuredSection">
+        <h2 id="fh"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>Featured</h2>
+        <div id="featured" class="list"></div>
+        <noscript>
+          <div class="list"><a href="assets/Bio%20Point.apk" download="BioPoint.apk">BioPoint — Biology Learning Hub
+            Android APK</a>
+          </div>
+        </noscript>
+      </section>
+
+      <section aria-labelledby="rh" id="resourcesSection">
         <h2 id="rh"><svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
           </svg>Resources</h2>
@@ -1233,9 +1234,8 @@
         <noscript>
           <div class="list"><a href="/dpdp-compliance-guide">DPDP Act &amp; Rules — Detailed Guide (19-Chapter HTML
               Reference)</a><a href="/guides">Developer Guides &amp; Case Studies (OTP Gateway, Web Performance &amp;
-              Client Builds)</a><a href="https://github.com/sk-mallick/Free-OTP-Gateway" rel="noopener noreferrer">Free
-              OTP Gateway — View GitHub Repository</a><a href="assets/Bio%20Point.apk" download="BioPoint.apk">BioPoint
-              — Biology Learning Hub Android APK</a>
+            Client Builds)</a><a href="https://github.com/sk-mallick/Free-OTP-Gateway" rel="noopener noreferrer">Free
+              OTP Gateway — View GitHub Repository</a>
           </div>
         </noscript>
       </section>
@@ -1306,7 +1306,6 @@
       <span>© <span id="year">2026</span> <b>Code Master SK</b></span>
       <nav class="fnav" aria-label="Footer navigation">
         <a href="/about">About</a>
-        <a href="/guides">Guides</a>
         <a href="/contact">Contact</a>
         <a href="/legal">Privacy &amp; Terms</a>
       </nav>
@@ -1317,7 +1316,6 @@
     <ul class="bottom-nav-list">
       <li><a class="bottom-nav-link active" href="#top" aria-current="page">Home</a></li>
       <li><a class="bottom-nav-link" href="/about">About</a></li>
-      <li><a class="bottom-nav-link" href="/guides">Guides</a></li>
       <li><a class="bottom-nav-link" href="/contact">Contact</a></li>
       <li><a class="bottom-nav-link" href="/legal">Privacy &amp; Terms</a></li>
     </ul>
@@ -1344,7 +1342,21 @@
       }
     };
     const RESOURCES = [
+      /* Featured section (above Resources — newest added stays at the top) */
       {
+        section: "featured",
+        title: "BioPoint — Biology Learning Hub",
+        desc: "Android practice app for Class 6–12, NEET & Olympiad MCQs, pictorial questions, and notes.",
+        url: "assets/Bio%20Point.apk",
+        icon: "download", badge: "Android App", category: [],
+        featured: true, order: 1, visible: true, download: "BioPoint.apk",
+        note: "",
+        button: "Download Android APK",
+        thumbnail: "", secondary: null
+      },
+      /* Resources section */
+      {
+        section: "resources",
         title: "DPDP Act & Rules — Detailed Guide",
         desc: "19-chapter website compliance guide for India (DPDP Act 2023 & Rules 2025) plus PDF edition.",
         url: "/dpdp-compliance-guide",
@@ -1355,6 +1367,7 @@
         thumbnail: "", secondary: null
       },
       {
+        section: "resources",
         title: "Developer Guides & Case Studies",
         desc: "Architecture guides for Free OTP Gateway, production web builds, and fast static SEO.",
         url: "/guides",
@@ -1365,6 +1378,7 @@
         thumbnail: "", secondary: null
       },
       {
+        section: "resources",
         title: "Free OTP Gateway",
         desc: "Self-hosted Android SMS & OTP API gateway for development and testing.",
         url: "https://github.com/sk-mallick/Free-OTP-Gateway",
@@ -1373,16 +1387,6 @@
         note: "",
         button: "View GitHub Repository",
         thumbnail: "", secondary: null    // secondary example: {label:"Watch Reel",url:"https://..."}
-      },
-      {
-        title: "BioPoint — Biology Learning Hub",
-        desc: "Android practice app for Class 6–12, NEET & Olympiad MCQs, pictorial questions, and notes.",
-        url: "assets/Bio%20Point.apk",
-        icon: "download", badge: "Android App", category: [],
-        featured: true, order: 4, visible: true, download: "BioPoint.apk",
-        note: "",
-        button: "Download Android APK",
-        thumbnail: "", secondary: null
       }
     ];
     const PROJECTS = [
@@ -1448,8 +1452,8 @@
     const P = CONFIG.profile;
     $('handle').href = P.handleUrl;
 
-    const res = RESOURCES.filter(r => r.visible !== false).sort((a, b) => (a.order || 99) - (b.order || 99));
-    $('resources').innerHTML = res.map(r => {
+    const visRes = RESOURCES.filter(r => r.visible !== false).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+    const renderRes = r => {
       const cats = (r.category || []).map(c => `<span>${esc(c)}</span>`).join('');
       const sec = r.secondary ? `<div class="row"><a class="cta" href="${esc(r.secondary.url)}"${ext(r.secondary.url)}><span>${esc(r.secondary.label)}</span></a></div>` : '';
       if (r.featured) {
@@ -1469,7 +1473,13 @@
       const lead = r.thumbnail ? `<img class="thumb" src="${esc(r.thumbnail)}" alt="" loading="lazy" width="42" height="42">` : `<span class="ico">${ICONS[r.icon] || ICONS.link}</span>`;
       const arr = /^https?:/.test(r.url) ? ICONS.ext : ICONS.next;
       return `<a class="item rv" href="${esc(r.url)}"${ext(r.url)}>${lead}<span class="txt"><b>${esc(r.title)}</b><small title="${esc(r.desc)}">${esc(r.desc)}</small></span><span class="arr go">${arr}</span></a>`;
-    }).join('');
+    };
+    const featList = visRes.filter(r => r.section === 'featured');
+    const stdList = visRes.filter(r => r.section !== 'featured');
+    if (featList.length) $('featured').innerHTML = featList.map(renderRes).join('');
+    else $('featuredSection').hidden = true;
+    if (stdList.length) $('resources').innerHTML = stdList.map(renderRes).join('');
+    else $('resourcesSection').hidden = true;
 
     const proj = p => `<a class="item rv" href="${esc(p.url)}"${ext(p.url)}><span class="ico">${ICONS[p.icon] || ICONS.link}</span><span class="txt"><b>${esc(p.title)}</b><small title="${esc(p.desc)}">${esc(p.desc)}</small></span><span class="arr go">${ICONS.ext}</span></a>`;
     $('projects').innerHTML = PROJECTS.slice(0, INITIAL_PROJECTS).map(proj).join('');

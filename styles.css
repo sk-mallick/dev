@@ -1944,7 +1944,7 @@ pre.code-block {
   }
 
   .article-title {
-    padding-right: 430px;
+    padding-right: 375px;
   }
 
   .toast {
@@ -2026,26 +2026,14 @@ pre.code-block {
   }
 }
 
-@media (max-width: 420px) {
-  .navbar-list {
-    gap: 2px;
-    padding: 0 4px;
-  }
-
-  .navbar-link {
-    font-size: 12px;
-    padding: 0 7px;
-  }
-}
-
 @media (max-width: 360px) {
   .connect-grid {
     grid-template-columns: 1fr;
   }
 
   .navbar-link {
-    font-size: 11.2px;
-    padding: 0 5px;
+    font-size: 12.5px;
+    padding: 0 7px;
   }
 }
 
